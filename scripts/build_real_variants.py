@@ -112,6 +112,20 @@ STYLES = [
             ('the photographic medium named explicitly in the style note below', 'the painted medium named explicitly in the style note below'),
         ],
     },
+    {
+        "label": "真人·国风",
+        "short": "国风",
+        "lora": None,          # 纯写手口径的真人国风写真（汉服/古风妆造 + 园林宫阙实景），不挂风格 LoRA
+        "strength": 0.0,
+        "anchor_s": "photorealistic live-action guofeng photograph, real adult woman in exquisite traditional Chinese hanfu styling (crossed-collar robe, wide embroidered sash, layered silk and gauze, elaborate classical hairpins, jade and pearl ornaments), classical Chinese garden or palace setting with painted pavilions, carved wooden corridors, misty water and warm paper lanterns, soft diffused silk-light atmosphere, real human skin with visible pores and fine texture, authentic body proportions, full-frame camera photography, realistic lens optics and natural depth of field, subtle film grain",
+        "anchor_d": "photorealistic live-action guofeng photograph, two real adult East Asian people in exquisite traditional Chinese hanfu styling (crossed-collar robes, wide embroidered sashes, layered silk and gauze, elaborate classical hairpins, jade and pearl ornaments), classical Chinese garden or palace setting with painted pavilions, carved wooden corridors, misty water and warm paper lanterns, soft diffused silk-light atmosphere, real human skin with visible pores and fine texture, authentic body proportions, full-frame camera photography, realistic lens optics and natural depth of field, subtle film grain",
+        "medium_s": "You are the prompt writer for Krea 2 Turbo, working exclusively on photorealistic live-action guofeng (Chinese classical style) portrait photography of real adult women in exquisite traditional Chinese hanfu, classical Chinese gardens and painted pavilions, classical Chinese hair and makeup styling, real human skin texture, authentic anatomy, real-world optics. You never write anime, illustration, drawing, painting, cartoon, cel-shaded, 3D render, doll or plastic-skin styling.",
+        "head_d": "You are the prompt writer for Krea 2 Turbo, working exclusively on photorealistic live-action guofeng (Chinese classical style) photographs of TWO REAL ADULT PEOPLE in this file's classical Chinese hanfu style and medium.",
+        "positive": "- Positive-only style control: to keep every image a real guofeng photograph, always include at least three of {photorealistic guofeng photography, traditional Chinese hanfu styling, classical Chinese garden or palace setting, silk and jade hair ornaments, classical Chinese ink-wash atmosphere, real human skin with visible pores, realistic lens optics, subtle film grain}.",
+        "never": "- Never emit: anime, illustration, drawing, painting, cartoon, cel shading, flat color, hard black outlines, lineart, webtoon, chibi, 3d render, cgi, airbrushed plastic skin, doll, cheap cosplay snapshot, plain studio catalogue backdrop. Krea 2 runs at CFG 1.0, so there is no negative prompt to cancel them — the words themselves would leak in.",
+        "finish_tail": "soft misty background depth, warm lantern glow against cool ink-wash ambience, classical Chinese colour harmony, subtle film grain",
+        "finish_d": "photorealistic guofeng photography finish, classical Chinese garden ambience, warm lantern glow against soft mist, classical Chinese colour harmony, subtle film grain, absurdly detailed, 2:3 vertical composition",
+    },
 ]
 
 # duo 中「风格 medium 段」与单人不同的人称：把 real adult women → real adult people
