@@ -1,4 +1,4 @@
-# 工作流清单（28 个，全部来自本机 ComfyUI `user/default/workflows/`）
+# 工作流清单（30 个：本机 ComfyUI `user/default/workflows/` 当前 19 个，另有 11 个历史版仅存本仓库 `workflows/`）
 
 > 所有 `.json` 均未内嵌权重，只引用文件名；模型/LoRA 见 [../requirements-models.md](../requirements-models.md)。
 > 自定义节点列表见文末。
