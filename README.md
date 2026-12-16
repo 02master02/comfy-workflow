@@ -24,7 +24,7 @@ pip install -r requirements.txt
 
 完整说明、每个工作流引用的模型与自定义节点见 [docs/WORKFLOWS.md](docs/WORKFLOWS.md)。
 
-### 生图 / 随机生成 / 文生图（11 个，Krea2 + Qwen 一键模板）
+### 生图 / 随机生成 / 文生图（13 个，Krea2 + Qwen 一键模板）
 
 | 文件 | 用途 | 关键依赖 |
 |---|---|---|
@@ -33,6 +33,8 @@ pip install -r requirements.txt
 | `@国风女随机生成V4（换子图id）.json` | 国风女性随机生图 | GuofengOutfitBuilder / GuofengSceneBuilder |
 | `@画风图鉴（StyleLab 分支）.json` | 一张图 → 多画风图鉴 | StyleLab 分支（StyleLabPicker/StyleLabRoute） |
 | `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴 | DuoLabBuilder + StyleLab |
+| `@真人图鉴（StyleLab 真人分支）.json` | 单人真人写实图鉴（预设画风=真人） | StyleLab 真人分支 + 影视柔光 LoRA 0.6 |
+| `@真人双人图鉴（StyleLab 双人分支）.json` | 双人真人写实图鉴（预设画风=真人） | DuoLabBuilder + StyleLab 真人分支 |
 | `Krea2 白玉AIO 文生图（全模型版）.json` | Krea2 白玉 AIO 文生图 | SageAttention + SeedVR2 |
 | `Krea2-二次元-现代厚涂-v6-LoRA版.json` | 二次元现代厚涂 v6 LoRA 版 | Krea2 + 2 个风格 LoRA |
 | `Krea2-二次元-现代厚涂-清透逆光-5LoRA.json` | 二次元现代厚涂清透逆光 | Krea2 + 5 个风格 LoRA |

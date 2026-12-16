@@ -3,7 +3,7 @@
 > 所有 `.json` 均未内嵌权重，只引用文件名；模型/LoRA 见 [../requirements-models.md](../requirements-models.md)。
 > 自定义节点列表见文末。
 
-## A. 生图 / 随机生成 / 文生图（11 个）
+## A. 生图 / 随机生成 / 文生图（13 个）
 
 | 工作流 | 用途 | 关键依赖 |
 |---|---|---|
@@ -12,6 +12,8 @@
 | `@国风女随机生成V4（换子图id）.json` | 国风女性随机生图（V4，换过子图 id） | 6 子图；`CharLabBuilder` + `GuofengOutfitBuilder` + `GuofengSceneBuilder` + `LabRandomHub`；模型同二次元随机 |
 | `@画风图鉴（StyleLab 分支）.json` | 一张角色图 → 多画风图鉴（StyleLab 分支切换） | 6 子图；`StyleLabPicker` / `StyleLabRoute`；模型 23 个：`KREA_MIDJ_1`、`Krea2Rella_c1-st8000`、`Krea2_DreamWeaveHanfu`、`light_c1-st2000`、`wlop_c1-st4000`、`si_(wooupp)_000001000`、`z3zz4-k2-4_c1-st5000` + 多款 krea2 风格 LoRA |
 | `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴（双人分支） | 5 子图；`DuoLabBuilder` + `StyleLabPicker`；模型同画风图鉴 + 系列 krea2 风格 LoRA |
+| `@真人图鉴（StyleLab 真人分支）.json` | 单人真人写实图鉴（预设画风=真人，写手 `krea2-style-真人.txt`） | 6 子图；`StyleLabPicker` 默认「真人」+ 分支14 `krea2-Cc-MJ-影视柔光` LoRA 0.6；输出 `图片/Krea2/真人图鉴/` |
+| `@真人双人图鉴（StyleLab 双人分支）.json` | 双人真人写实图鉴（预设画风=真人，写手 `krea2-duo-真人.txt`） | 5 子图；`DuoLabBuilder` + `StyleLabPicker` 默认「真人」+ 分支14 影视柔光 LoRA 0.6；输出 `图片/Krea2/真人双人图鉴/` |
 | `Krea2 白玉AIO 文生图（全模型版）.json` | Krea2 白玉 AIO 文生图全模型版（27 节点） | `LoraLoaderModelOnly` + `PathchSageAttentionKJ` + `SEEDVR2_DIT/VAE` + rgthree；模型 `krea2_turbo_nvfp4`、`krea2-Cc-MJ-影视柔光`、`qwen3vl-4b-abliterated_fp8_e4m3fn`、`qwen_image_vae`、`ema_vae_fp16`、`seedvr2_ema_3b_fp8_e4m3fn` |
 | `Krea2-二次元-现代厚涂-v6-LoRA版.json` | 二次元现代厚涂 v6 LoRA 版文生图 | `krea2_turbo_nvfp4`、`qwen3vl-4b-abliterated_fp8_e4m3fn`、`qwen_image_vae`、LoRA `Krea2_AnimeColor_NeonCrystalArt`、`luminous-anime-film`；`ConditioningKrea2Rebalance` |
 | `Krea2-二次元-现代厚涂-清透逆光-5LoRA.json` | 二次元现代厚涂·清透逆光（5 个风格 LoRA 叠加） | 2 子图；`krea2_turbo_nvfp4`、`qwen3vl-4b-abliterated_fp8_e4m3fn`、`qwen_image_vae`；LoRA `Beautiful V2`、`Flowerdream V2 花梦`、`Niji上色`、`Reoenl 插画风格 2024-2025`、`VRChat 3D 风格 V2.5` |
