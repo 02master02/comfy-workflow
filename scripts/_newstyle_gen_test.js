@@ -18,6 +18,7 @@ const BR = {
   "真人·写实油画": { node: "9006:9334", lora: "krea2-grimm-realistic-painting.safetensors", s: 0.85, slot: 19 },
   "真人·国风": { node: "9006:9335", lora: null, s: 0, slot: 20, bypass: true },
   "真人·旧版偶像感": { node: "9006:9336", lora: "krea2-Cc-MJ-影视柔光.safetensors", s: 0.6, slot: 21 },
+  "真人·仙侠": { node: "9006:9337", lora: "krea2-fantasy-realism.safetensors", s: 0.6, slot: 22 },
 };
 const LABELS = Object.keys(BR);
 
@@ -43,8 +44,21 @@ async function main() {
       bypass = false;
     } else { bypass = true; loraName = null; }
   }
+  if (label === "真人·仙侠" && mode === "") { bypass = false; loraName = b.lora; loraS = b.s; }
+  if (label === "真人·仙侠") {
+    if (mode.startsWith("wlop")) {
+      loraName = "wlop_c1-st4000.safetensors";
+      loraS = parseFloat(mode.replace("wlop", "")) || 0.3;
+      bypass = false;
+    } else if (mode.startsWith("fantasy")) {
+      loraName = "krea2-fantasy-realism.safetensors";
+      loraS = parseFloat(mode.replace("fantasy", "")) || 0.6;
+      bypass = false;
+    } else { bypass = true; loraName = null; }
+  }
+  if (label === "真人·仙侠" && mode === "") { bypass = false; loraName = b.lora; loraS = b.s; }
 
-  const goodWords = ["photorealistic", "live-action", "real human skin", "hanfu", "guofeng"];
+  const goodWords = ["photorealistic", "live-action", "real human skin"];
   const base = JSON.parse(fs.readFileSync("imgmeta_prompt.json", "utf8"));
   delete base["9006:1304"];
   delete base["9006:1143"];
