@@ -1,0 +1,31 @@
+# 不上传任何模型权重
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+*.sft
+
+# 生成结果 / 日志 / 下载缓存
+out/
+output/
+downloads/
+*.log
+*.png
+*.jpg
+!custom_nodes/ExprLab/presets/thumbs/*.jpg
+
+# Python / 编辑器 / 系统
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# WorkBuddy 会话数据
+.workbuddy/

@@ -1,0 +1,1454 @@
+{
+ "id": "afe90504-2d68-4a41-95e3-f9503b092e52",
+ "revision": 0,
+ "last_node_id": 32,
+ "last_link_id": 42,
+ "nodes": [
+  {
+   "id": 10,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    80
+   ],
+   "size": [
+    430,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "chatrlabs_qwen21_s90000_int8convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    200
+   ],
+   "size": [
+    430,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3,
+      13,
+      23,
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_8b_int8_convrot.safetensors",
+    "qwen_image",
+    "default"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    350
+   ],
+   "size": [
+    430,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      5,
+      11,
+      15,
+      21,
+      25,
+      31,
+      35,
+      41
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_2.1_vae_bf16.safetensors"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "QwenImage21Cache",
+   "pos": [
+    530,
+    100
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "QwenImage21Cache"
+   },
+   "widgets_values": [
+    "auto",
+    "default"
+   ]
+  },
+  {
+   "id": 14,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    530,
+    235
+   ],
+   "size": [
+    430,
+    82
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6,
+      16,
+      26,
+      36
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "Qwen2.1 一致性无偏移_GH_V1.0.safetensors",
+    0.7
+   ],
+   "title": "可选：一致性无偏移 LoRA（默认旁路，Ctrl+B 启用）",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 15,
+   "type": "LoadImage",
+   "pos": [
+    530,
+    390
+   ],
+   "size": [
+    340,
+    330
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4,
+      14,
+      24,
+      34
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "_expr_src.png",
+    "image"
+   ],
+   "title": "① 角色参考图（换图改这里）",
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 16,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    470
+   ],
+   "size": [
+    460,
+    760
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "# Qwen2.1 角色表情批量（四宫格 · 4 连发）\n\n**一次入队 = 顺序出 4 张 2×2 表情图鉴**，每张含 4 个表情，每张约 33–40s。\n\n## 怎么用\n1. 最左 `① 角色参考图`：换成你的角色图（脸部越清楚越好）。\n2. 每个分支一个四宫格提示词：`左上…、右上…、左下…、右下…`，外加“细白线分隔、浅灰底、不要文字”。\n3. 点 **Run** → 依次出 4 张四宫格图（输出 2:3 竖版，每格≈头肩胸像）。\n\n## 注意\n- 四宫格只锁表情，不改姿势/手势/朝向；想全身或换动作请走姿势迁移流程。\n- 单格表情要“一眼可辨”的差别（微笑 vs 大笑、生气 vs 嫌恶），别把两个相近情绪放同一张。\n- 本机无表情专用 LoRA；四宫格自身一致性靠提示词“同一个人物、同样发型服装”+ 参考图锁定。\n"
+   ],
+   "title": "使用说明",
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 17,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    80
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 4
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "把这张图重新绘制成一张 2×2 的四格角色表情设定图：同一个人物、同样的发型与服装，每格都是头肩胸像特写，背景为干净的浅灰白色。四格从左到右、从上到下依次是：左上嘴角轻轻上扬成柔和的微笑，眼睛微微弯起带出笑意，眼神温柔地看向镜头，眉毛放松舒展。、右上双眼睁大、瞳孔微缩，眉毛高高抬起，嘴巴张成“O”形，下巴略微收紧。、左下眉头紧锁向下压，眼睛瞪视镜头，脸颊微微鼓起，嘴唇抿紧成向下撇的不满弧度。、右下脸颊与鼻尖泛起大片红晕，眉毛微蹙，眼神躲闪略微下垂，嘴唇抿成小小的波浪形。。格子之间用细白线分隔，四格里角色的脸型、发型、服装与画风完全一致；画面里不要出现任何文字。",
+    "",
+    1024
+   ],
+   "title": "01 · 基础四格",
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 18,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    80
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 基础四格"
+  },
+  {
+   "id": 19,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    260
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 20,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    120
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr_grid/grid_basic"
+   ],
+   "title": "存图 · 基础四格"
+  },
+  {
+   "id": 21,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    770
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 13
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "把这张图重新绘制成一张 2×2 的四格角色表情设定图：同一个人物、同样的发型与服装，每格都是头肩胸像特写，背景为干净的浅灰白色。四格从左到右、从上到下依次是：左上只闭上画面右侧的那只眼睛做一个俏皮的眨眼，画面左侧的眼睛保持睁开并看向镜头，嘴角上扬露出微笑。、右上两颊高高鼓起像含着食物，嘴唇嘟成小圆形，眉毛轻轻上挑，眼睛睁大看着镜头。、左下嘴巴抿成“ω”形状的猫嘴，眼睛弯起成月牙形，露出俏皮又得意的可爱笑容。、右下双眼睁大，瞳孔里闪出明亮的星星高光，睫毛闪亮，眉毛上扬，嘴巴微张成欣喜的笑容，满脸期待。。格子之间用细白线分隔，四格里角色的脸型、发型、服装与画风完全一致；画面里不要出现任何文字。",
+    "",
+    1024
+   ],
+   "title": "02 · 可爱四格",
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 22,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    770
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 可爱四格"
+  },
+  {
+   "id": 23,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    950
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      22
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 24,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    810
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 22
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr_grid/grid_cute"
+   ],
+   "title": "存图 · 可爱四格"
+  },
+  {
+   "id": 25,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    1460
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 23
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      27
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      28
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "把这张图重新绘制成一张 2×2 的四格角色表情设定图：同一个人物、同样的发型与服装，每格都是头肩胸像特写，背景为干净的浅灰白色。四格从左到右、从上到下依次是：左上嘴角轻轻上扬成柔和的微笑，眼睛微微弯起带出笑意，眼神温柔地看向镜头，眉毛放松舒展。、右上眼睛笑得弯成月牙、微微眯起，嘴巴大张露出上排牙齿和一点舌头，眉毛舒展上扬，脸颊带出笑肌。、左下双眼眯成半闭的睡眼，眼角带一点泪光，嘴巴张大成一个椭圆形的哈欠，头微微后仰。、右下眼睛半睁、眼神空洞没有焦点，嘴巴微张成小小的豁口，眉毛平直，整张脸放空。。格子之间用细白线分隔，四格里角色的脸型、发型、服装与画风完全一致；画面里不要出现任何文字。",
+    "",
+    1024
+   ],
+   "title": "03 · 日常四格",
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 26,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    1460
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 26
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 27
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 28
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 日常四格"
+  },
+  {
+   "id": 27,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    1640
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 30
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      32
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 28,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    1500
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 32
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr_grid/grid_daily"
+   ],
+   "title": "存图 · 日常四格"
+  },
+  {
+   "id": 29,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    2150
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 33
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 34
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      37
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      38
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "把这张图重新绘制成一张 2×2 的四格角色表情设定图：同一个人物、同样的发型与服装，每格都是头肩胸像特写，背景为干净的浅灰白色。四格从左到右、从上到下依次是：左上眉头倒竖紧拧，眼睛瞪圆，咬牙切齿露出牙齿，鼻翼张开，表情凶狠。、右上双眼瞪得极大、瞳孔缩成一点，眉毛上挑扭曲，嘴巴张开像在惊叫，脸色发白、额头冒出冷汗。、左下一边眉毛压低、一边挑起，眼睛半眯斜视，鼻子皱起，嘴角向一侧撇下。、右下眼眶泛红含着泪水却努力微笑，眉头轻蹙，嘴角上扬，脸颊挂着泪痕。。格子之间用细白线分隔，四格里角色的脸型、发型、服装与画风完全一致；画面里不要出现任何文字。",
+    "",
+    1024
+   ],
+   "title": "04 · 强烈四格",
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 30,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    2150
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 36
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 37
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 38
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 39
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 强烈四格"
+  },
+  {
+   "id": 31,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    2330
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 40
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      42
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 32,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    2190
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 42
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr_grid/grid_strong"
+   ],
+   "title": "存图 · 强烈四格"
+  }
+ ],
+ "links": [
+  [
+   1,
+   10,
+   0,
+   13,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   13,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   11,
+   0,
+   17,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   15,
+   0,
+   17,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   12,
+   0,
+   17,
+   3,
+   "VAE"
+  ],
+  [
+   6,
+   14,
+   0,
+   18,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   17,
+   0,
+   18,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   17,
+   1,
+   18,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   17,
+   2,
+   18,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   18,
+   0,
+   19,
+   0,
+   "LATENT"
+  ],
+  [
+   11,
+   12,
+   0,
+   19,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   19,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   11,
+   0,
+   21,
+   0,
+   "CLIP"
+  ],
+  [
+   14,
+   15,
+   0,
+   21,
+   2,
+   "IMAGE"
+  ],
+  [
+   15,
+   12,
+   0,
+   21,
+   3,
+   "VAE"
+  ],
+  [
+   16,
+   14,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   21,
+   0,
+   22,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   21,
+   1,
+   22,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   21,
+   2,
+   22,
+   3,
+   "LATENT"
+  ],
+  [
+   20,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   21,
+   12,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   11,
+   0,
+   25,
+   0,
+   "CLIP"
+  ],
+  [
+   24,
+   15,
+   0,
+   25,
+   2,
+   "IMAGE"
+  ],
+  [
+   25,
+   12,
+   0,
+   25,
+   3,
+   "VAE"
+  ],
+  [
+   26,
+   14,
+   0,
+   26,
+   0,
+   "MODEL"
+  ],
+  [
+   27,
+   25,
+   0,
+   26,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   28,
+   25,
+   1,
+   26,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   29,
+   25,
+   2,
+   26,
+   3,
+   "LATENT"
+  ],
+  [
+   30,
+   26,
+   0,
+   27,
+   0,
+   "LATENT"
+  ],
+  [
+   31,
+   12,
+   0,
+   27,
+   1,
+   "VAE"
+  ],
+  [
+   32,
+   27,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   33,
+   11,
+   0,
+   29,
+   0,
+   "CLIP"
+  ],
+  [
+   34,
+   15,
+   0,
+   29,
+   2,
+   "IMAGE"
+  ],
+  [
+   35,
+   12,
+   0,
+   29,
+   3,
+   "VAE"
+  ],
+  [
+   36,
+   14,
+   0,
+   30,
+   0,
+   "MODEL"
+  ],
+  [
+   37,
+   29,
+   0,
+   30,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   38,
+   29,
+   1,
+   30,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   39,
+   29,
+   2,
+   30,
+   3,
+   "LATENT"
+  ],
+  [
+   40,
+   30,
+   0,
+   31,
+   0,
+   "LATENT"
+  ],
+  [
+   41,
+   12,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   42,
+   31,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "模型 & 参考图（全批共享）",
+   "bounding": [
+    20,
+    40,
+    880,
+    1220
+   ],
+   "color": "#3f789e",
+   "font_size": 26,
+   "font": "Arial"
+  },
+  {
+   "title": "表情分支：每个分支 = 1 张成图（独立提示词/采样/存图）",
+   "bounding": [
+    1080,
+    30,
+    1740,
+    2800
+   ],
+   "color": "#8A8",
+   "font_size": 26,
+   "font": "Arial"
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

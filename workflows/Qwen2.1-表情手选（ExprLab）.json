@@ -1,0 +1,920 @@
+{
+ "id": "c5aeb610-db70-4115-993d-a28b28499306",
+ "revision": 0,
+ "last_node_id": 12,
+ "last_link_id": 13,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    0
+   ],
+   "size": [
+    1500,
+    170
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "# Qwen2.1 角色表情手选（ExprLab）\n**用法**：① 换最左 LoadImage 的角色参考图 → ② 点 ExprLab 节点的「⚙ 打开表情面板」选表情（单张编辑 / 四宫格 2×2 一键切换）→ Run。\n输出 `output/qwexpr_lab/`。面板里「表情」清空 = 节点按「随机种子」自己抽（适合批量/换种子刷）；批量多表情请用 8 连发工作流。\n参数已固定官方标准：25 步 · euler · simple · CFG 1.0；一致性 LoRA 默认开 0.7，不想要就选中它 Ctrl+B 旁路。3×2 图鉴请用另一份「表情图鉴手选」工作流。"
+   ],
+   "title": "使用说明",
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    220
+   ],
+   "size": [
+    430,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "chatrlabs_qwen21_s90000_int8convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    360
+   ],
+   "size": [
+    430,
+    130
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_8b_int8_convrot.safetensors",
+    "qwen_image",
+    "default"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    520
+   ],
+   "size": [
+    430,
+    90
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      4,
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_2.1_vae_bf16.safetensors"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "QwenImage21Cache",
+   "pos": [
+    520,
+    220
+   ],
+   "size": [
+    300,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "dtype",
+     "name": "dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "QwenImage21Cache"
+   },
+   "widgets_values": [
+    "auto",
+    "default"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    520,
+    360
+   ],
+   "size": [
+    430,
+    110
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    },
+    {
+     "localized_name": "lora_name",
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength_model",
+     "name": "strength_model",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_model"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "Qwen2.1_Anime_consistency.safetensors",
+    0.7
+   ],
+   "title": "可选：一致性 LoRA（0.7；选中按 Ctrl+B 旁路）",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 7,
+   "type": "LoadImage",
+   "pos": [
+    520,
+    520
+   ],
+   "size": [
+    360,
+    340
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      5
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "_expr_src.png",
+    "image"
+   ],
+   "title": "① 角色参考图（换图改这里）",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 8,
+   "type": "ExprLabPicker",
+   "pos": [
+    1010,
+    220
+   ],
+   "size": [
+    500,
+    320
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "随机种子",
+     "name": "随机种子",
+     "type": "INT",
+     "widget": {
+      "name": "随机种子"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "每次重随机",
+     "name": "每次重随机",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "每次重随机"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "模式",
+     "name": "模式",
+     "type": "COMBO",
+     "widget": {
+      "name": "模式"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "表情",
+     "name": "表情",
+     "type": "STRING",
+     "widget": {
+      "name": "表情"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "保留句",
+     "name": "保留句",
+     "type": "STRING",
+     "widget": {
+      "name": "保留句"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "前缀",
+     "name": "前缀",
+     "type": "STRING",
+     "widget": {
+      "name": "前缀"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "提示词",
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    },
+    {
+     "localized_name": "自检报告",
+     "name": "自检报告",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "localized_name": "元数据",
+     "name": "元数据",
+     "type": "STRING",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ExprLabPicker"
+   },
+   "widgets_values": [
+    20251213,
+    false,
+    "单张编辑",
+    "smile_soft",
+    "她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    ""
+   ],
+   "title": "② 表情手选 · ExprLab（点按钮开面板）",
+   "color": "#332",
+   "bgcolor": "#553"
+  },
+  {
+   "id": 9,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1570,
+    220
+   ],
+   "size": [
+    520,
+    420
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 6
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "images.image_1",
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      9
+     ]
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "",
+    "",
+    1024
+   ],
+   "title": "③ 编码（提示词来自 ExprLab）"
+  },
+  {
+   "id": 10,
+   "type": "KSampler",
+   "pos": [
+    2150,
+    220
+   ],
+   "size": [
+    340,
+    420
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 7
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 9
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "randomize",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "④ 采样（25 步 / CFG 1）"
+  },
+  {
+   "id": 11,
+   "type": "VAEDecode",
+   "pos": [
+    2550,
+    260
+   ],
+   "size": [
+    240,
+    90
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 11
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": [],
+   "title": "解码"
+  },
+  {
+   "id": 12,
+   "type": "SaveImage",
+   "pos": [
+    2850,
+    220
+   ],
+   "size": [
+    440,
+    420
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr_lab/expr"
+   ],
+   "title": "⑤ 成图",
+   "color": "#232",
+   "bgcolor": "#353"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   5,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   3,
+   0,
+   9,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   4,
+   0,
+   9,
+   5,
+   "VAE"
+  ],
+  [
+   5,
+   7,
+   0,
+   9,
+   4,
+   "IMAGE"
+  ],
+  [
+   6,
+   8,
+   0,
+   9,
+   1,
+   "STRING"
+  ],
+  [
+   7,
+   6,
+   0,
+   10,
+   0,
+   "MODEL"
+  ],
+  [
+   8,
+   9,
+   0,
+   10,
+   6,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   9,
+   1,
+   10,
+   7,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   9,
+   2,
+   10,
+   8,
+   "LATENT"
+  ],
+  [
+   11,
+   10,
+   0,
+   11,
+   0,
+   "LATENT"
+  ],
+  [
+   12,
+   4,
+   0,
+   11,
+   1,
+   "VAE"
+  ],
+  [
+   13,
+   11,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "模型（本机 chatrlabs Qwen2.1 int8）",
+   "bounding": [
+    20,
+    190,
+    480,
+    460
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "font": "Arial"
+  },
+  {
+   "title": "表情编辑流水线：参考图 + ExprLab 手选 → 编码 → 采样 → 解码 → 存图",
+   "bounding": [
+    500,
+    190,
+    2820,
+    700
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "font": "Arial"
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.5,
+   "offset": [
+    40,
+    60
+   ]
+  }
+ },
+ "version": 0.4
+}

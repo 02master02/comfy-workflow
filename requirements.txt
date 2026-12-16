@@ -1,0 +1,17 @@
+# Python 依赖（仓库内脚本与自定义节点所需；ComfyUI 本体依赖不在本文件内）
+#
+#   pip install -r requirements.txt
+#
+# 说明：ComfyUI 运行时请用其自带 venv；这里只列「跑 scripts/ 与 custom_nodes/ExprLab/」额外需要的包。
+
+# 拼图鉴 / 量化评估（qwen_sheet.py, qwen_eval.py, k2_sheet.py, eval_box.py 等）
+Pillow>=10.0
+numpy>=1.26
+
+# 与 ComfyUI /prompt、/history API 通信（qwen_test.py, test_exprlab*.py 等）
+# 标准库 urllib 已够用；若改用 requests 可打开下面一行
+# requests>=2.31
+
+# ExprLab 节点由 ComfyUI 进程加载，需要 aiohttp + ComfyUI 自带的
+# folder_paths / server / comfy_execution.graph_utils；这些随 ComfyUI 提供，无需 pip 安装。
+# 仅在 ComfyUI 之外单独跑 expr_core.py 的单元测试时不需要任何第三方包。

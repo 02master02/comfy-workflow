@@ -1,0 +1,2979 @@
+{
+ "id": "krea2-pack-0001",
+ "revision": 0,
+ "last_node_id": 90,
+ "last_link_id": 62,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    90
+   ],
+   "size": [
+    330,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      51
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "krea2_turbo_nvfp4.safetensors",
+    "default"
+   ],
+   "title": "Krea2 主模型（krea2_turbo_nvfp4）"
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    200
+   ],
+   "size": [
+    330,
+    106
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      52
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "qwen3vl-4b-abliterated_fp8_e4m3fn.safetensors",
+    "krea2",
+    "default"
+   ],
+   "title": "文本编码器（Qwen3-VL 4B · 类型选 krea2）"
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    340
+   ],
+   "size": [
+    330,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      49
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "title": "VAE（qwen_image_vae）"
+  },
+  {
+   "id": 4,
+   "type": "LoraLoader",
+   "pos": [
+    410,
+    90
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 51
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 52
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      53
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      54
+     ],
+     "slot_index": 1
+    }
+   ],
+   "widgets_values": [
+    "wlop_c1-st4000.safetensors",
+    0.3,
+    0.3
+   ],
+   "title": "风格 LoRA 1：wlop_c1-st4000（0.3）· 默认旁路，要厚涂质感再 Ctrl+B 打开"
+  },
+  {
+   "id": 5,
+   "type": "LoraLoader",
+   "pos": [
+    410,
+    212
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 53
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 54
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      55
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      56
+     ],
+     "slot_index": 1
+    }
+   ],
+   "widgets_values": [
+    "light_c1-st2000.safetensors",
+    0.4,
+    1.0
+   ],
+   "title": "风格 LoRA 2：light_c1-st2000（0.4）· 默认旁路，要厚涂质感再 Ctrl+B 打开"
+  },
+  {
+   "id": 6,
+   "type": "LoraLoader",
+   "pos": [
+    410,
+    334
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 55
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      57
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      58
+     ],
+     "slot_index": 1
+    }
+   ],
+   "widgets_values": [
+    "Krea2Rella_c1-st8000.safetensors",
+    0.4,
+    1.0
+   ],
+   "title": "风格 LoRA 3：Krea2Rella_c1-st8000（0.4）· 默认旁路，要厚涂质感再 Ctrl+B 打开"
+  },
+  {
+   "id": 7,
+   "type": "LoraLoader",
+   "pos": [
+    410,
+    456
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 57
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 58
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      59
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      60
+     ],
+     "slot_index": 1
+    }
+   ],
+   "widgets_values": [
+    "KREA_MIDJ_1.safetensors",
+    0.25,
+    0.25
+   ],
+   "title": "风格 LoRA 4：KREA_MIDJ_1（0.25）· 默认旁路，要厚涂质感再 Ctrl+B 打开"
+  },
+  {
+   "id": 8,
+   "type": "LoraLoader",
+   "pos": [
+    410,
+    578
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 59
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 60
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      61
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      62
+     ],
+     "slot_index": 1
+    }
+   ],
+   "widgets_values": [
+    "z3zz4-k2-4_c1-st5000.safetensors",
+    0.55,
+    0.55
+   ],
+   "title": "风格 LoRA 5：z3zz4-k2-4_c1-st5000（0.55）· 默认旁路，要厚涂质感再 Ctrl+B 打开"
+  },
+  {
+   "id": 9,
+   "type": "LoraLoader",
+   "pos": [
+    410,
+    700
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 4,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 61
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 62
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      44
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      38
+     ],
+     "slot_index": 1
+    }
+   ],
+   "widgets_values": [
+    "si_(wooupp)_000001000.safetensors",
+    0.25,
+    0.25
+   ],
+   "title": "风格 LoRA 6：si_(wooupp)_000001000（0.25）· 默认旁路，要厚涂质感再 Ctrl+B 打开"
+  },
+  {
+   "id": 10,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    850,
+    90
+   ],
+   "size": [
+    430,
+    190
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      36
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "modern Japanese anime illustration, high-end semi-realistic painterly rendering, soft airbrushed gradients over visible thick brush strokes, luminous translucent skin with soft subsurface scattering, delicate individual eyelashes, fine hair strands catching rim light, crisp clean lineart, high detail"
+   ],
+   "title": "画风头 STYLE（英文画风词，可改）"
+  },
+  {
+   "id": 11,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    850,
+    300
+   ],
+   "size": [
+    430,
+    230
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      35
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "人物设定：一位冰蓝色长发的年轻女子，一侧垂着粗长的麻花辫，发间别着小朵白色与粉色花朵发饰，清澈的浅蓝色眼睛，白皙透亮的皮肤，淡粉色腮红；身穿黑色蕾丝挂脖连衣裙，颈间系着黑色缎带颈饰。\n背景与画质：整片平整的浅紫白色单一底色，柔和均匀的漫射光，画面里看不到地面、投影与任何道具；画面中不出现任何文字、水印或边框。"
+   ],
+   "title": "角色设定 CHARACTER（换角色改这里）"
+  },
+  {
+   "id": 12,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    850,
+    550
+   ],
+   "size": [
+    430,
+    150
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      31
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的正视图全身像：镜头正对人物、从头顶到脚底完整入镜，身体正对镜头、双臂自然下垂、双脚并拢；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "自定义提示词（仅 5.自定义 用）"
+  },
+  {
+   "id": 20,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    850,
+    720
+   ],
+   "size": [
+    430,
+    170
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      27
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "做一张四列两行的表情差分网格图：同一个人物、同一角度、同一景别（胸部以上）、同一背景与同一光照；八格从左到右、从上到下依次为：正面平静、微笑、大笑、害羞脸红、惊讶张嘴、生气皱眉、闭眼笑、侧头看向镜头；每一格只改变表情与头部轻微的朝向，发型、服装、配饰、瞳色与画风在八格中完全一致，格与格之间留出均等的白色间隔。"
+   ],
+   "title": "1. 表情差分 · 动漫风（1 张 4×2）"
+  },
+  {
+   "id": 21,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    850,
+    910
+   ],
+   "size": [
+    430,
+    210
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      28
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "做一张四列两行的表情差分网格图：同一个人物、同一角度、同一景别（胸部以上）、同一背景与同一光照；八格从左到右、从上到下依次为：平静中性、嘴角上扬的微笑、露齿轻笑、眉心收拢的不悦、眉毛上挑眼睛睁大的惊讶、一侧眉毛扬起并微微眯眼的疑惑、眉毛内端上抬眼角下垂的难过、双眼闭合的放松；每一格的表情都要一眼可辨，靠眉毛的形态、眼睛的开合程度、嘴角的走向与下颌的松紧来拉开差别，八格幅度依次覆盖从克制到明显的完整区间，同时不超出真实情绪的自然幅度，不做瞪眼到眼白全露、咧嘴到耳根这类夸张变形；八格中头部位置、身体朝向与手部位置保持不变，发型、服装、配饰、瞳色与皮肤质感完全一致，格与格之间留出均等的白色间隔。"
+   ],
+   "title": "2. 表情差分 · 写实风（1 张 4×2）"
+  },
+  {
+   "id": 22,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    850,
+    1140
+   ],
+   "size": [
+    430,
+    180
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      32
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "生成她的三视图角色设定图：三个等宽的全身立姿视图横向并列，从左到右依次为正面、正侧面、背面，三格共用浅色背景与同一套光照，人物的头顶与脚底落在同一条水平基线上，身高、头身比例、体型与镜头距离完全一致；三个视图一律双臂自然下垂并略微离开身体、双脚并拢站立、目视前方，侧视那格只呈现侧脸轮廓且头部不转向镜头，背面那格完整露出后脑、长发背面、头饰与衣物背面的款式及系带；三格的脸部、发型、发色与发饰、眼睛、服装、配饰、鞋袜的款式、颜色与数量完全一致；画面中不出现任何文字。"
+   ],
+   "title": "6. 三视图设定图（1 张）"
+  },
+  {
+   "id": 30,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    90
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为踮起脚尖、双臂举过头顶向上伸展；右格为蹲在地上、双手撑在身前的地面、抬头看向镜头；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 01：踮起脚尖、双臂举过头… / 蹲在地上、双手撑在身…"
+  },
+  {
+   "id": 31,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    90
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为双手交叠在身前、微微屈膝、低头；右格为趴伏在地、一只手臂撑在地面、上身抬起、另一只手向后上方伸展、侧头看向镜头；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 02：双手交叠在身前、微微… / 趴伏在地、一只手臂撑…"
+  },
+  {
+   "id": 32,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    90
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为一手抱在颈后、另一只手插在腰侧、身体侧倾；右格为凌空跃起、双腿屈起、双臂向两侧张开；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 03：一手抱在颈后、另一只… / 凌空跃起、双腿屈起、…"
+  },
+  {
+   "id": 33,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    240
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      4
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为双臂交抱在胸前、一只手抓住另一侧的手肘；右格为坐在地面、一条腿曲起抬高、食指抵在唇前做噤声手势、另一只手撑在身侧；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 04：双臂交抱在胸前、一只… / 坐在地面、一条腿曲起…"
+  },
+  {
+   "id": 34,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    240
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为单腿屈膝抬起、脚背绷直；右格为跪坐、双手放在膝上、身体前倾；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 05：单腿屈膝抬起、脚背绷… / 跪坐、双手放在膝上、…"
+  },
+  {
+   "id": 35,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    240
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为低头看向自己的手、另一只手自然垂下；右格为跪坐在地上、一只手抬起在脸侧、另一只手放在腿上；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 06：低头看向自己的手、另… / 跪坐在地上、一只手抬…"
+  },
+  {
+   "id": 36,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    390
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为一手抬起到耳侧、头微微侧向镜头；右格为单膝跪地、一只手撑在地面、另一只手搭在膝上；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 07：一手抬起到耳侧、头微… / 单膝跪地、一只手撑在…"
+  },
+  {
+   "id": 37,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    390
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为蹲下、双手抱膝、下巴抵在膝上；右格为侧卧在地面、一只手撑住头部、双腿自然弯曲交叠；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 08：蹲下、双手抱膝、下巴… / 侧卧在地面、一只手撑…"
+  },
+  {
+   "id": 38,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    390
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为坐在地上、双腿并拢向前伸展、双手撑在身后；右格为背对镜头奔跑中回头、身体侧转、一条腿向后抬起；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 09：坐在地上、双腿并拢向… / 背对镜头奔跑中回头、…"
+  },
+  {
+   "id": 39,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    540
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为双手撑地、双膝着地、身体伏低、抬头看向镜头；右格为身体侧转、回头看向镜头、一只手向前平伸、掌心朝下；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 10：双手撑地、双膝着地、… / 身体侧转、回头看向镜…"
+  },
+  {
+   "id": 40,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    540
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为身体侧转、向前倾身、一只手向前伸出像在抓取、另一只手向后摆动；右格为背对镜头跪坐、回头看向镜头、双手放在膝上；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 11：身体侧转、向前倾身、… / 背对镜头跪坐、回头看…"
+  },
+  {
+   "id": 41,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    540
+   ],
+   "size": [
+    420,
+    140
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画一张左右分格的全身动作设定图：画面被中间一条细白线均分成左右两格，同一个人物、同一机位、同一光照；左格为背对镜头站立、双手交握在身后、肩膀略微下沉；右格为身体侧转蹲下、一只手撑在膝上、回头看向镜头；每格中角色全身从头到脚完整入镜，头顶上方与脚底下方各留白，人物不超出格子也不被裁切；两格的姿势都带动作；两格背景都是整片平整的浅紫白色单一底色，没有地面线、投影和道具，两格之间留出均等的白色间隔。"
+   ],
+   "title": "动作 12：背对镜头站立、双手交… / 身体侧转蹲下、一只手…"
+  },
+  {
+   "id": 50,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    760
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的面部特写：镜头正对面部、取景从头顶到锁骨，五官、眼神与表情清晰可辨；整张画面只画这一个角色，面部居中并填满取景框。"
+   ],
+   "title": "视角 01：面部特写：镜头正对面…"
+  },
+  {
+   "id": 51,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    760
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的正视图全身像（远景全身）：镜头正对人物、从头顶到脚底完整入镜，头顶上方与脚底下方都留出大片空白，人物高度约占画面高度的三分之二；身体正对镜头、双臂自然下垂、双脚并拢；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 02：正视图全身像（远景全…"
+  },
+  {
+   "id": 52,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    760
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      16
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的侧视图全身像（远景全身）：镜头位于人物正左方、与腰部等高并水平拍摄，从头顶到脚底完整入镜，头顶上方与脚底下方都留出大片空白，人物高度约占画面高度的三分之二；身体呈现完整的侧面轮廓、头部不转向镜头；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 03：侧视图全身像（远景全…"
+  },
+  {
+   "id": 53,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    890
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      17
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的后视图全身像（远景全身）：镜头位于人物正后方、与腰部等高并水平拍摄，从头顶到脚底完整入镜，头顶上方与脚底下方都留出大片空白，人物高度约占画面高度的三分之二；完整露出后脑、长发背面与背部，头部保持背向镜头；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 04：后视图全身像（远景全…"
+  },
+  {
+   "id": 54,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    890
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      18
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的头顶俯视特写：从人物头顶正上方垂直向下俯拍，画面正中是头顶的发旋，头发以发旋为圆心向四周散开、覆在肩背之上，肩线与胸部的外轮廓在发旋下方展开；整张画面只画这一个角色，头部与肩胸居中并填满取景框。"
+   ],
+   "title": "视角 05：头顶俯视特写：从人物…"
+  },
+  {
+   "id": 55,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    890
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      19
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的高机位俯视全身像：机位在人物头顶斜上方、向下四十五度俯拍，从头顶到脚底完整入镜；人物头部顺势略低、脸部朝向斜下方，画面里最先看到的是头顶发旋与肩背，肩线比胯线更宽、身体略呈前后压缩、腿部向远处收短；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 06：高机位俯视全身像：机…"
+  },
+  {
+   "id": 56,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    1020
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      20
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的侧脸轮廓特写：镜头位于人物左方、与人物等高并水平拍摄，画面里只能看到脸的侧面，额头、鼻尖、嘴唇与下巴连成一条完整的侧向轮廓线，另一侧的脸颊、眼睛与耳朵都看不到；整张画面只画这一个角色，头部居中并填满取景框。"
+   ],
+   "title": "视角 07：侧脸轮廓特写：镜头位…"
+  },
+  {
+   "id": 57,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    1020
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      21
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的四十五度侧面特写：镜头从人物左前方四十五度方向拍摄、取景从头顶到肩部，脸部呈现明显的侧向轮廓；整张画面只画这一个角色。"
+   ],
+   "title": "视角 08：四十五度侧面特写：镜…"
+  },
+  {
+   "id": 58,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    1020
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      22
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的左侧半身像：从人物左侧拍摄、取景从头顶到腰胯，身体侧向、面部朝向镜头；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 09：左侧半身像：从人物左…"
+  },
+  {
+   "id": 59,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1330,
+    1150
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      23
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的背面半身像：从人物正后方拍摄、取景从头顶到腰胯，完整露出后脑、长发背面与背部的造型，头部保持背向镜头；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 10：背面半身像：从人物正…"
+  },
+  {
+   "id": 60,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1770,
+    1150
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      24
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的正面四十五度全身像（远景全身）：镜头从人物左前方四十五度方向拍摄、从头顶到脚底完整入镜，头顶上方与脚底下方都留出大片空白，人物高度约占画面高度的三分之二；身体略微侧转、面部朝向镜头；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 11：正面四十五度全身像（…"
+  },
+  {
+   "id": 61,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    2210,
+    1150
+   ],
+   "size": [
+    420,
+    120
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      25
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "画她的背面四十五度全身像（远景全身）：镜头从人物左后方四十五度方向拍摄、从头顶到脚底完整入镜，头顶上方与脚底下方都留出大片空白，人物高度约占画面高度的三分之二；呈现背面的斜侧轮廓，头部保持背向镜头；整张画面只画这一个角色，人物居中并完整入镜。"
+   ],
+   "title": "视角 12：背面四十五度全身像（…"
+  },
+  {
+   "id": 70,
+   "type": "easy int",
+   "pos": [
+    2680,
+    130
+   ],
+   "size": [
+    250,
+    58
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy int"
+   },
+   "inputs": [
+    {
+     "name": "value",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "int",
+     "type": "INT",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "动作编号 1–12（模式 3 用）",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 71,
+   "type": "easy anythingIndexSwitch",
+   "pos": [
+    2960,
+    90
+   ],
+   "size": [
+    260,
+    560
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy anythingIndexSwitch"
+   },
+   "inputs": [
+    {
+     "name": "index",
+     "type": "INT",
+     "link": 13,
+     "widget": {
+      "name": "index"
+     }
+    },
+    {
+     "name": "value0",
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "value1",
+     "type": "*",
+     "link": 1
+    },
+    {
+     "name": "value2",
+     "type": "*",
+     "link": 2
+    },
+    {
+     "name": "value3",
+     "type": "*",
+     "link": 3
+    },
+    {
+     "name": "value4",
+     "type": "*",
+     "link": 4
+    },
+    {
+     "name": "value5",
+     "type": "*",
+     "link": 5
+    },
+    {
+     "name": "value6",
+     "type": "*",
+     "link": 6
+    },
+    {
+     "name": "value7",
+     "type": "*",
+     "link": 7
+    },
+    {
+     "name": "value8",
+     "type": "*",
+     "link": 8
+    },
+    {
+     "name": "value9",
+     "type": "*",
+     "link": 9
+    },
+    {
+     "name": "value10",
+     "type": "*",
+     "link": 10
+    },
+    {
+     "name": "value11",
+     "type": "*",
+     "link": 11
+    },
+    {
+     "name": "value12",
+     "type": "*",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      29
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "动作选择 ← 动作编号"
+  },
+  {
+   "id": 72,
+   "type": "easy int",
+   "pos": [
+    2680,
+    1000
+   ],
+   "size": [
+    250,
+    58
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy int"
+   },
+   "inputs": [
+    {
+     "name": "value",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "int",
+     "type": "INT",
+     "links": [
+      26
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "视角编号 1–12（模式 4 用）",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 73,
+   "type": "easy anythingIndexSwitch",
+   "pos": [
+    2960,
+    960
+   ],
+   "size": [
+    260,
+    560
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy anythingIndexSwitch"
+   },
+   "inputs": [
+    {
+     "name": "index",
+     "type": "INT",
+     "link": 26,
+     "widget": {
+      "name": "index"
+     }
+    },
+    {
+     "name": "value0",
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "value1",
+     "type": "*",
+     "link": 14
+    },
+    {
+     "name": "value2",
+     "type": "*",
+     "link": 15
+    },
+    {
+     "name": "value3",
+     "type": "*",
+     "link": 16
+    },
+    {
+     "name": "value4",
+     "type": "*",
+     "link": 17
+    },
+    {
+     "name": "value5",
+     "type": "*",
+     "link": 18
+    },
+    {
+     "name": "value6",
+     "type": "*",
+     "link": 19
+    },
+    {
+     "name": "value7",
+     "type": "*",
+     "link": 20
+    },
+    {
+     "name": "value8",
+     "type": "*",
+     "link": 21
+    },
+    {
+     "name": "value9",
+     "type": "*",
+     "link": 22
+    },
+    {
+     "name": "value10",
+     "type": "*",
+     "link": 23
+    },
+    {
+     "name": "value11",
+     "type": "*",
+     "link": 24
+    },
+    {
+     "name": "value12",
+     "type": "*",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      30
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "视角选择 ← 视角编号"
+  },
+  {
+   "id": 75,
+   "type": "easy int",
+   "pos": [
+    2680,
+    1600
+   ],
+   "size": [
+    250,
+    58
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy int"
+   },
+   "inputs": [
+    {
+     "name": "value",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "int",
+     "type": "INT",
+     "links": [
+      33
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "总编号 1–6（1表情动漫 2表情写实 3动作 4多角度 5自定义 6三视图）",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 74,
+   "type": "easy anythingIndexSwitch",
+   "pos": [
+    2960,
+    1540
+   ],
+   "size": [
+    260,
+    310
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy anythingIndexSwitch"
+   },
+   "inputs": [
+    {
+     "name": "index",
+     "type": "INT",
+     "link": 33,
+     "widget": {
+      "name": "index"
+     }
+    },
+    {
+     "name": "value0",
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "value1",
+     "type": "*",
+     "link": 27
+    },
+    {
+     "name": "value2",
+     "type": "*",
+     "link": 28
+    },
+    {
+     "name": "value3",
+     "type": "*",
+     "link": 29
+    },
+    {
+     "name": "value4",
+     "type": "*",
+     "link": 30
+    },
+    {
+     "name": "value5",
+     "type": "*",
+     "link": 31
+    },
+    {
+     "name": "value6",
+     "type": "*",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "*",
+     "links": [
+      34
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "任务选择 ← 总编号"
+  },
+  {
+   "id": 76,
+   "type": "StringConcatenate",
+   "pos": [
+    3280,
+    90
+   ],
+   "size": [
+    280,
+    150
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 34,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": 35,
+     "widget": {
+      "name": "string_b"
+     }
+    },
+    {
+     "name": "delimiter",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "delimiter"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      37
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "",
+    "",
+    "\n"
+   ],
+   "title": "任务 + 角色设定"
+  },
+  {
+   "id": 77,
+   "type": "StringConcatenate",
+   "pos": [
+    3280,
+    280
+   ],
+   "size": [
+    280,
+    150
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "StringConcatenate"
+   },
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "link": 36,
+     "widget": {
+      "name": "string_a"
+     }
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "link": 37,
+     "widget": {
+      "name": "string_b"
+     }
+    },
+    {
+     "name": "delimiter",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "delimiter"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      39
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "",
+    "",
+    "\n"
+   ],
+   "title": "画风头 + 上面"
+  },
+  {
+   "id": 78,
+   "type": "CLIPTextEncode",
+   "pos": [
+    3620,
+    90
+   ],
+   "size": [
+    480,
+    260
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 38
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": 39,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      40
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    ""
+   ],
+   "title": "正向提示词（自动拼好的完整提示词，只读）"
+  },
+  {
+   "id": 79,
+   "type": "ConditioningKrea2Rebalance",
+   "pos": [
+    3620,
+    390
+   ],
+   "size": [
+    330,
+    170
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ConditioningKrea2Rebalance"
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      41,
+      45
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    "balanced",
+    "1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.5, 5.0, 1.1, 4.0, 1.0",
+    1.0,
+    true
+   ],
+   "title": "Krea2 条件平衡（balanced，官方推荐）"
+  },
+  {
+   "id": 80,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    3620,
+    590
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      46
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [],
+   "title": "负向置零（CFG=1）"
+  },
+  {
+   "id": 81,
+   "type": "easy int",
+   "pos": [
+    3620,
+    690
+   ],
+   "size": [
+    250,
+    58
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy int"
+   },
+   "inputs": [
+    {
+     "name": "value",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "int",
+     "type": "INT",
+     "links": [
+      42
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1024
+   ],
+   "title": "宽度（表情 1024 / 动作 1216 / 多角度 832）",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 82,
+   "type": "easy int",
+   "pos": [
+    3620,
+    770
+   ],
+   "size": [
+    250,
+    58
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "easy int"
+   },
+   "inputs": [
+    {
+     "name": "value",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "int",
+     "type": "INT",
+     "links": [
+      43
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1024
+   ],
+   "title": "高度（表情 1024 / 动作 832 / 多角度 1216）",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 83,
+   "type": "EmptyLatentImage",
+   "pos": [
+    3900,
+    690
+   ],
+   "size": [
+    280,
+    106
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 42,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 43,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      47
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ],
+   "title": "空 latent（宽×高）"
+  },
+  {
+   "id": 84,
+   "type": "KSampler",
+   "pos": [
+    4220,
+    90
+   ],
+   "size": [
+    330,
+    480
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 44
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 45
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 46
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      48
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [
+    20251213,
+    "fixed",
+    8,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样：euler / simple / 8 步 / CFG 1（seed 固定=同一角色更稳，想随机改 fixed→randomize）"
+  },
+  {
+   "id": 85,
+   "type": "VAEDecode",
+   "pos": [
+    4580,
+    90
+   ],
+   "size": [
+    240,
+    60
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 48
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      50
+     ],
+     "slot_index": 0
+    }
+   ],
+   "widgets_values": [],
+   "title": "VAE 解码"
+  },
+  {
+   "id": 86,
+   "type": "SaveImage",
+   "pos": [
+    4580,
+    190
+   ],
+   "size": [
+    420,
+    520
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 50
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "图片/krea2/表情动作差分"
+   ],
+   "title": "保存成图（输出到 output/图片/krea2/）"
+  },
+  {
+   "id": 90,
+   "type": "Note",
+   "pos": [
+    40,
+    470
+   ],
+   "size": [
+    560,
+    1220
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    "# Krea2 版「一键 表情 / 动作 / 多视图」\n\n原 Qwen-Image 2.1 工作流把出图引擎换成了 **Krea2 Turbo**（`krea2_turbo_nvfp4` + Qwen3-VL 4B 文本编码器 + 6 个厚涂风格 LoRA）。\n\n## 为什么不能照搬参考图\nQwen-Image-2.1 是图像编辑模型，能读 `<image1>/<image2>` 参考图；本地 Krea2 是文生图模型，实测它的 ref_latents 只会把参考图原样复刻（换提示词也改不动），所以改成：\n**同一段「角色设定文字」+ 固定 seed 20251213 + 同一画风头** 来保持人物与画风一致；换角色只改 `角色设定 CHARACTER` 那一个框即可。\n\n## 怎么用\n1. 改 `角色设定 CHARACTER`（人物外观 + 服装 + 背景描述）；想换画风改 `画风头 STYLE`；LoRA 链不想要就 Ctrl+B 逐个别掉。\n2. 改 `总编号`（1–6）：\n\n| 总编号 | 出图 | 张数 | 说明 |\n|:-:|---|:-:|---|\n| 1 | 表情差分 · 动漫风（4 列×2 行 8 格） | 1 | 平静/微笑/大笑/害羞/惊讶/生气/闭眼笑/侧头 |\n| 2 | 表情差分 · 写实风（4 列×2 行 8 格） | 1 | 靠眉形/眼睑/嘴角/下颌拉开 8 档情绪 |\n| 3 | 动作差分（左右两格全身） | 12 选 1 | 用 `动作编号 1–12` 选第几条（原来一次 12 张，现在一次 1 张，选编号或跑脚本批量） |\n| 4 | 多角度（12 种机位） | 12 选 1 | 用 `视角编号 1–12` 选（面部特写/正视图/侧视/后视/俯视/侧脸轮廓/45°/半身/背面…） |\n| 5 | 自定义 | 1 | 用 `自定义提示词` 那个框随便写 |\n| 6 | 三视图设定图（正/侧/背并列） | 1 | 想先立角色设定时用 |\n\n3. 尺寸默认 1024×1024（表情差分 / 三视图）。**动作差分**全身两格建议改成 `宽度 1216 / 高度 832`；**多角度**建议 `宽度 832 / 高度 1216`（竖图，全身像更完整）；改 `宽度/高度` 两个数字即可。\n4. 运行，成图存到 `output/图片/krea2/表情动作差分_xxxxx_.png`。\n\n## 关于一致性\n- seed 默认 **fixed = 20251213**：同 seed + 同角色设定 → 各模式人物/服装/画风高度一致。\n- 如果某张人物跑偏（发色、衣服变了）：先固定 seed 跑两次对比；还可以把 `角色设定` 写得更具体（发长、发饰、衣领款式、颜色）或把 seed 换一个固定值。\n- 表情差分里如果某格情绪不明显：把那格的词写得更具体（如「大笑」→「张嘴大笑、眼睛弯成月牙」），一次只改一处。\n"
+   ],
+   "title": "📖 说明（双击展开）"
+  }
+ ],
+ "links": [
+  [
+   1,
+   30,
+   0,
+   71,
+   2,
+   "*"
+  ],
+  [
+   2,
+   31,
+   0,
+   71,
+   3,
+   "*"
+  ],
+  [
+   3,
+   32,
+   0,
+   71,
+   4,
+   "*"
+  ],
+  [
+   4,
+   33,
+   0,
+   71,
+   5,
+   "*"
+  ],
+  [
+   5,
+   34,
+   0,
+   71,
+   6,
+   "*"
+  ],
+  [
+   6,
+   35,
+   0,
+   71,
+   7,
+   "*"
+  ],
+  [
+   7,
+   36,
+   0,
+   71,
+   8,
+   "*"
+  ],
+  [
+   8,
+   37,
+   0,
+   71,
+   9,
+   "*"
+  ],
+  [
+   9,
+   38,
+   0,
+   71,
+   10,
+   "*"
+  ],
+  [
+   10,
+   39,
+   0,
+   71,
+   11,
+   "*"
+  ],
+  [
+   11,
+   40,
+   0,
+   71,
+   12,
+   "*"
+  ],
+  [
+   12,
+   41,
+   0,
+   71,
+   13,
+   "*"
+  ],
+  [
+   13,
+   70,
+   0,
+   71,
+   0,
+   "INT"
+  ],
+  [
+   14,
+   50,
+   0,
+   73,
+   2,
+   "*"
+  ],
+  [
+   15,
+   51,
+   0,
+   73,
+   3,
+   "*"
+  ],
+  [
+   16,
+   52,
+   0,
+   73,
+   4,
+   "*"
+  ],
+  [
+   17,
+   53,
+   0,
+   73,
+   5,
+   "*"
+  ],
+  [
+   18,
+   54,
+   0,
+   73,
+   6,
+   "*"
+  ],
+  [
+   19,
+   55,
+   0,
+   73,
+   7,
+   "*"
+  ],
+  [
+   20,
+   56,
+   0,
+   73,
+   8,
+   "*"
+  ],
+  [
+   21,
+   57,
+   0,
+   73,
+   9,
+   "*"
+  ],
+  [
+   22,
+   58,
+   0,
+   73,
+   10,
+   "*"
+  ],
+  [
+   23,
+   59,
+   0,
+   73,
+   11,
+   "*"
+  ],
+  [
+   24,
+   60,
+   0,
+   73,
+   12,
+   "*"
+  ],
+  [
+   25,
+   61,
+   0,
+   73,
+   13,
+   "*"
+  ],
+  [
+   26,
+   72,
+   0,
+   73,
+   0,
+   "INT"
+  ],
+  [
+   27,
+   20,
+   0,
+   74,
+   2,
+   "*"
+  ],
+  [
+   28,
+   21,
+   0,
+   74,
+   3,
+   "*"
+  ],
+  [
+   29,
+   71,
+   0,
+   74,
+   4,
+   "*"
+  ],
+  [
+   30,
+   73,
+   0,
+   74,
+   5,
+   "*"
+  ],
+  [
+   31,
+   12,
+   0,
+   74,
+   6,
+   "*"
+  ],
+  [
+   32,
+   22,
+   0,
+   74,
+   7,
+   "*"
+  ],
+  [
+   33,
+   75,
+   0,
+   74,
+   0,
+   "INT"
+  ],
+  [
+   34,
+   74,
+   0,
+   76,
+   0,
+   "STRING"
+  ],
+  [
+   35,
+   11,
+   0,
+   76,
+   1,
+   "STRING"
+  ],
+  [
+   36,
+   10,
+   0,
+   77,
+   0,
+   "STRING"
+  ],
+  [
+   37,
+   76,
+   0,
+   77,
+   1,
+   "STRING"
+  ],
+  [
+   38,
+   9,
+   1,
+   78,
+   0,
+   "CLIP"
+  ],
+  [
+   39,
+   77,
+   0,
+   78,
+   1,
+   "STRING"
+  ],
+  [
+   40,
+   78,
+   0,
+   79,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   41,
+   79,
+   0,
+   80,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   42,
+   81,
+   0,
+   83,
+   0,
+   "INT"
+  ],
+  [
+   43,
+   82,
+   0,
+   83,
+   1,
+   "INT"
+  ],
+  [
+   44,
+   9,
+   0,
+   84,
+   0,
+   "MODEL"
+  ],
+  [
+   45,
+   79,
+   0,
+   84,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   46,
+   80,
+   0,
+   84,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   47,
+   83,
+   0,
+   84,
+   3,
+   "LATENT"
+  ],
+  [
+   48,
+   84,
+   0,
+   85,
+   0,
+   "LATENT"
+  ],
+  [
+   49,
+   3,
+   0,
+   85,
+   1,
+   "VAE"
+  ],
+  [
+   50,
+   85,
+   0,
+   86,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   52,
+   2,
+   0,
+   4,
+   1,
+   "CLIP"
+  ],
+  [
+   53,
+   4,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   54,
+   4,
+   1,
+   5,
+   1,
+   "CLIP"
+  ],
+  [
+   55,
+   5,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   56,
+   5,
+   1,
+   6,
+   1,
+   "CLIP"
+  ],
+  [
+   57,
+   6,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   58,
+   6,
+   1,
+   7,
+   1,
+   "CLIP"
+  ],
+  [
+   59,
+   7,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   60,
+   7,
+   1,
+   8,
+   1,
+   "CLIP"
+  ],
+  [
+   61,
+   8,
+   0,
+   9,
+   0,
+   "MODEL"
+  ],
+  [
+   62,
+   8,
+   1,
+   9,
+   1,
+   "CLIP"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① Krea2 模型 + 6 风格 LoRA（不想要 LoRA 可 Ctrl+B 旁路）",
+   "bounding": [
+    20,
+    20,
+    780,
+    820
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "② 画风头 / 角色设定 / 固定任务提示词",
+   "bounding": [
+    830,
+    20,
+    480,
+    1330
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "③ 动作差分 12 条（动作编号选 1 条）",
+   "bounding": [
+    1310,
+    20,
+    1360,
+    640
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "④ 多角度 12 个（视角编号选 1 个）",
+   "bounding": [
+    1310,
+    690,
+    1360,
+    600
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "⑤ 编号开关（改这里）",
+   "bounding": [
+    2660,
+    20,
+    580,
+    1860
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "⑥ 提示词拼接 → 采样 → 输出",
+   "bounding": [
+    3260,
+    20,
+    1780,
+    900
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,69 @@
+# comfy-workflow
+
+ComfyUI 表情编辑工作流合集：**Qwen-Image 2.1 角色表情手选 / 批量连发 / 图鉴生成**，以及早期 Krea2 表情重绘工作流。
+模型权重、输入图、生成结果**均不入库**，按 [requirements-models.md](requirements-models.md) 自行准备。
+
+## 快速开始
+
+```bash
+# 1. 装依赖（仅仓库内脚本需要；ComfyUI 本体请用自带 venv）
+pip install -r requirements.txt
+
+# 2. 按 requirements-models.md 下载主模型三件套 + LoRA 到 ComfyUI 的 models/ 目录
+
+# 3. 装自定义节点：把本仓库 custom_nodes/ExprLab/ 整个复制到 ComfyUI/custom_nodes/ExprLab/
+#    重启 ComfyUI 后端（新节点需重启才加载），网页 F5 刷新
+
+# 4. 把 workflows/ 里想要的 .json 复制到 ComfyUI/user/default/workflows/，在工作流列表打开
+```
+
+默认参考图 `input/_expr_src.png`（半身像）；换成自己的角色图即可。
+标准参数、LoRA 强度、已知坑见 [docs/PARAMETERS.md](docs/PARAMETERS.md)。
+
+## 工作流一览（workflows/）
+
+| 文件 | 作用 | 关键配置 |
+|---|---|---|
+| `Qwen2.1-表情多选（4或8张·ExprLab）.json` | **★ 像画风选择一样**：传 1 张图 → 选 4/8 张 → 逐槽位点表情 → 各走对应分支出图 | `ExprLabBatch` 8 槽位 → 8 条 KSampler 分支；未选分支 `ExecutionBlocker` 自动跳过；存 `output/qwexpr_batch/slot1..8` |
+| `Qwen2.1-表情手选（ExprLab）.json` | 单张精修 / 四宫格 2×2，面板点卡片选表情 | `ExprLabPicker` → `TextEncodeQwenImage21`；可选 `Anime_consistency×0.7` |
+| `Qwen2.1-表情图鉴手选（ExprLab+SheetLoRA）.json` | 3×2 六格表情图鉴，ExprLab 接管提示词 | `expressions_qwen_edit×1.0` + 1344×768 灰底画布 |
+| `Qwen2.1-表情图鉴LoRA（ExpressionsSheet）.json` | 作者官方子图版本（中文 6 表情提示） | 同上，LoadImage 默认 `_expr_src.png` |
+| `Qwen2.1-角色表情批量（8连发）.json` | 固定提示词 8 分支一次队列出 8 张 | 8 分支共享 LOADER/参考图，25 步 |
+| `Qwen2.1-角色四宫格批量（4连发）.json` | 一次出 4 张四宫格（16 个表情格） | 同上 |
+| `Krea2-一键+表情_动作_多视图+生成.json` | Krea2 一键表情/动作/多视图 | Krea2 模型 + 表情 LoRA |
+| `Krea2-表情重绘（局部眼睛）+可选表情LoRA.json` | 局部眼睛重绘 | 可选表情 LoRA |
+| `Krea2-表情重绘（框选眼+嘴）.json` / `...三框精细版.json` | 框选眼+嘴的局部精修 | 三框 mask |
+
+## 自定义节点（custom_nodes/ExprLab/）
+
+- `ExprLabPicker`（★ 表情手选）：单张编辑 / 四宫格 2×2 / 图鉴 3×2 三种模式，输出 `提示词 / 自检报告 / 元数据`。
+- `ExprLabBatch`（★ 表情多选 · 4/8连发）：张数 + 8 槽位 → `提示词1..8` + 说明；空槽挡住对应分支。
+- `js/expr_panel.js`、`js/expr_batch_panel.js`：带实测缩略图的卡片面板（分组 / 搜索 / 🎲随机 / 提示词预览）。
+- `presets/expr_library.json` + `presets/thumbs/*.jpg`：25 个表情库与缩略图（24 实测 + neutral）。
+
+路由：`/exprlab/library`、`/exprlab/build`、`/exprlab/batch_build`、`/exprlab/reload`、`/exprlab/thumb/{id}.jpg`。
+
+## 脚本（scripts/）
+
+| 类别 | 脚本 | 用法示例 |
+|---|---|---|
+| 表情库 / 批量 | `qwen_exprs.py`, `qwen_expr_batch.py` | `python qwen_expr_batch.py --all` / `--group 颜艺` / `--only smile_soft,shy` / `--mode grid --all` / `--consist 0.7` / `--seed 42` |
+| 工作流生成 | `build_exprlab_workflows.py`, `build_exprlab_presets.py`, `build_qwen_expr_workflow.py` | `python build_exprlab_workflows.py --install` |
+| 整队实测 | `test_exprlab.py`, `test_exprlab_batch.py` | `python test_exprlab_batch.py --only partial4` / `--only full8` / `--dry` |
+| Qwen 能力实测 / 评估 | `qwen_test.py`, `qwen_eval.py`, `qwen_sheet.py` | `python qwen_test.py --list` / `--only t2i_poster` / `--all` |
+| Krea2 系列 | `build_krea2_pack.py`, `build_box_workflow*.py`, `run_*.py`, `eval_*.py`, `*_sheet.py`, `make_expr_pack.py` 等 | 见各文件头部 docstring |
+
+脚本默认连 `http://127.0.0.1:8188`，输入/输出目录硬编码为 `D:/Comfy-Desktop/ComfyUI-Shared/input|output`，换机器时改脚本头部常量。
+拼图鉴与量化评估需要 Pillow + numpy（`requirements.txt`）；只出图用标准库即可。
+
+## 其他
+
+- `prompts/`：表情提示词文本（框选、Krea2 图鉴包等）。
+- `docs/`：Krea2/框选/角色表情图鉴说明、`PARAMETERS.md` 参数速查、试点报告等。
+- `.gitignore`：排除 `*.safetensors`、图片、日志、`out/`、`downloads/`、`.workbuddy/` 等（ExprLab 缩略图为例外保留）。
+
+## 实测结论（摘要）
+
+- 强项：中文海报大字、单图局部表情精修（改动集中约 8% 像素、脸区外零变化）、多图姿势/服装迁移、无痕扩图、3×2 表情图鉴。
+- 短板：写实化手部多指、长列表小字第 4 行起崩字、ControlNet 直喂人偶只复刻人偶、四宫格一次最多 2×2 且不能改动作。
+- 分支选择实测：4 张模式只选 3 个槽位 → 只出 3 张；8 张模式 7 指定 + 1 随机 → 225s 出 8 张，构图/手势/服装全锁死。

@@ -1,0 +1,2366 @@
+{
+ "id": "krea2-expr-box-0001",
+ "revision": 0,
+ "last_node_id": 37,
+ "last_link_id": 59,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    40,
+    80
+   ],
+   "size": [
+    330,
+    360
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      1,
+      2,
+      26
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "_expr_src.png",
+    "image"
+   ],
+   "title": "① 上传原图（换图点这里）"
+  },
+  {
+   "id": 2,
+   "type": "CreateBoundingBoxes",
+   "pos": [
+    40,
+    500
+   ],
+   "size": [
+    430,
+    1000
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CreateBoundingBoxes"
+   },
+   "inputs": [
+    {
+     "name": "background",
+     "type": "IMAGE",
+     "link": 1,
+     "shape": 7
+    },
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX,ARRAY,STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "preview",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      30
+     ]
+    },
+    {
+     "name": "bboxes",
+     "type": "BOUNDING_BOX",
+     "slot_index": 1,
+     "links": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "elements",
+     "type": "ARRAY",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    1168,
+    1704,
+    [],
+    []
+   ],
+   "title": "② 框选：依次画 3 个框 —— ①左眼 ②右眼 ③嘴巴（顺序不能反）"
+  },
+  {
+   "id": 5,
+   "type": "GetImageSize",
+   "pos": [
+    520,
+    80
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "slot_index": 1,
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [],
+   "title": "读原图宽高"
+  },
+  {
+   "id": 3,
+   "type": "BboxToInt",
+   "pos": [
+    520,
+    220
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "BboxToInt"
+   },
+   "inputs": [
+    {
+     "name": "bboxes",
+     "type": "BBOX,BOUNDING_BOX",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x_min",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "y_min",
+     "type": "INT",
+     "slot_index": 1,
+     "links": [
+      13
+     ]
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "slot_index": 2,
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "slot_index": 3,
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "center_x",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    },
+    {
+     "name": "center_y",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    0
+   ],
+   "title": "框1（左眼）→ 像素坐标"
+  },
+  {
+   "id": 4,
+   "type": "BboxToInt",
+   "pos": [
+    520,
+    420
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "BboxToInt"
+   },
+   "inputs": [
+    {
+     "name": "bboxes",
+     "type": "BBOX,BOUNDING_BOX",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x_min",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "y_min",
+     "type": "INT",
+     "slot_index": 1,
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "slot_index": 2,
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "slot_index": 3,
+     "links": [
+      15
+     ]
+    },
+    {
+     "name": "center_x",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    },
+    {
+     "name": "center_y",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    1
+   ],
+   "title": "框2（右眼）→ 像素坐标"
+  },
+  {
+   "id": 35,
+   "type": "BboxToInt",
+   "pos": [
+    520,
+    620
+   ],
+   "size": [
+    300,
+    170
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "BboxToInt"
+   },
+   "inputs": [
+    {
+     "name": "bboxes",
+     "type": "BBOX,BOUNDING_BOX",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x_min",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      24
+     ]
+    },
+    {
+     "name": "y_min",
+     "type": "INT",
+     "slot_index": 1,
+     "links": [
+      25
+     ]
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "slot_index": 2,
+     "links": [
+      20
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "slot_index": 3,
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "center_x",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    },
+    {
+     "name": "center_y",
+     "type": "INT",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    2
+   ],
+   "title": "框3（嘴巴）→ 像素坐标"
+  },
+  {
+   "id": 6,
+   "type": "SolidMask",
+   "pos": [
+    880,
+    80
+   ],
+   "size": [
+    270,
+    190
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 6,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 7,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.0,
+    512,
+    512
+   ],
+   "title": "底板：整图大小的黑遮罩"
+  },
+  {
+   "id": 7,
+   "type": "SolidMask",
+   "pos": [
+    880,
+    300
+   ],
+   "size": [
+    270,
+    190
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 8,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 9,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      11
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0,
+    512,
+    512
+   ],
+   "title": "左眼框 → 白色矩形"
+  },
+  {
+   "id": 8,
+   "type": "MaskComposite",
+   "pos": [
+    1200,
+    300
+   ],
+   "size": [
+    300,
+    220
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MaskComposite"
+   },
+   "inputs": [
+    {
+     "name": "destination",
+     "type": "MASK",
+     "link": 10
+    },
+    {
+     "name": "source",
+     "type": "MASK",
+     "link": 11
+    },
+    {
+     "name": "x",
+     "type": "INT",
+     "link": 12,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "name": "y",
+     "type": "INT",
+     "link": 13,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    0,
+    "add"
+   ],
+   "title": "矩形①贴到左眼框位置"
+  },
+  {
+   "id": 9,
+   "type": "SolidMask",
+   "pos": [
+    880,
+    520
+   ],
+   "size": [
+    270,
+    190
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 14,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 15,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      17
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0,
+    512,
+    512
+   ],
+   "title": "右眼框 → 白色矩形"
+  },
+  {
+   "id": 10,
+   "type": "MaskComposite",
+   "pos": [
+    1200,
+    540
+   ],
+   "size": [
+    300,
+    220
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MaskComposite"
+   },
+   "inputs": [
+    {
+     "name": "destination",
+     "type": "MASK",
+     "link": 16
+    },
+    {
+     "name": "source",
+     "type": "MASK",
+     "link": 17
+    },
+    {
+     "name": "x",
+     "type": "INT",
+     "link": 18,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "name": "y",
+     "type": "INT",
+     "link": 19,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      22
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    0,
+    "add"
+   ],
+   "title": "矩形②贴到右眼框位置"
+  },
+  {
+   "id": 36,
+   "type": "SolidMask",
+   "pos": [
+    880,
+    740
+   ],
+   "size": [
+    270,
+    190
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SolidMask"
+   },
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 20,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 21,
+     "widget": {
+      "name": "height"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      23
+     ]
+    }
+   ],
+   "widgets_values": [
+    1.0,
+    512,
+    512
+   ],
+   "title": "嘴框 → 白色矩形"
+  },
+  {
+   "id": 37,
+   "type": "MaskComposite",
+   "pos": [
+    1200,
+    780
+   ],
+   "size": [
+    300,
+    220
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MaskComposite"
+   },
+   "inputs": [
+    {
+     "name": "destination",
+     "type": "MASK",
+     "link": 22
+    },
+    {
+     "name": "source",
+     "type": "MASK",
+     "link": 23
+    },
+    {
+     "name": "x",
+     "type": "INT",
+     "link": 24,
+     "widget": {
+      "name": "x"
+     }
+    },
+    {
+     "name": "y",
+     "type": "INT",
+     "link": 25,
+     "widget": {
+      "name": "y"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "slot_index": 0,
+     "links": [
+      27,
+      28
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    0,
+    "add"
+   ],
+   "title": "矩形③贴到嘴框位置（= 最终遮罩）"
+  },
+  {
+   "id": 11,
+   "type": "InpaintCropImproved",
+   "pos": [
+    1560,
+    80
+   ],
+   "size": [
+    340,
+    640
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "InpaintCropImproved"
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 26
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "stitcher",
+     "type": "STITCHER",
+     "slot_index": 0,
+     "links": [
+      55
+     ]
+    },
+    {
+     "name": "cropped_image",
+     "type": "IMAGE",
+     "slot_index": 1,
+     "links": [
+      45,
+      58
+     ]
+    },
+    {
+     "name": "cropped_mask",
+     "type": "MASK",
+     "slot_index": 2,
+     "links": [
+      48
+     ]
+    }
+   ],
+   "widgets_values": [
+    "bicubic",
+    "bicubic",
+    false,
+    "ensure minimum resolution",
+    1024,
+    1024,
+    16384,
+    16384,
+    true,
+    2,
+    false,
+    44,
+    0.1,
+    false,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    2.5,
+    true,
+    1024,
+    1024,
+    "32",
+    "gpu (much faster)"
+   ],
+   "title": "③ 自动裁到 眼+嘴（context 2.5 → 1024，边缘羽化）"
+  },
+  {
+   "id": 12,
+   "type": "MaskToImage",
+   "pos": [
+    1560,
+    780
+   ],
+   "size": [
+    270,
+    80
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MaskToImage"
+   },
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      29
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "title": "遮罩转预览图"
+  },
+  {
+   "id": 13,
+   "type": "SaveImage",
+   "pos": [
+    1560,
+    900
+   ],
+   "size": [
+    390,
+    430
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 29
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "框选表情-遮罩预览"
+   ],
+   "title": "遮罩预览（白=会重绘的区域，检查只盖住眼+嘴）"
+  },
+  {
+   "id": 14,
+   "type": "SaveImage",
+   "pos": [
+    1560,
+    1400
+   ],
+   "size": [
+    390,
+    430
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 30
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "框选表情-框选预览"
+   ],
+   "title": "框选预览（②号节点画的框，核对位置）"
+  },
+  {
+   "id": 15,
+   "type": "UNETLoader",
+   "pos": [
+    520,
+    1020
+   ],
+   "size": [
+    380,
+    90
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      31
+     ]
+    }
+   ],
+   "widgets_values": [
+    "krea2_turbo_nvfp4.safetensors",
+    "default"
+   ],
+   "title": "Krea2 UNet"
+  },
+  {
+   "id": 16,
+   "type": "CLIPLoader",
+   "pos": [
+    520,
+    1140
+   ],
+   "size": [
+    380,
+    110
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 0,
+     "links": [
+      32
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen3vl-4b-abliterated_fp8_e4m3fn.safetensors",
+    "krea2",
+    "default"
+   ],
+   "title": "Krea2 CLIP"
+  },
+  {
+   "id": 17,
+   "type": "VAELoader",
+   "pos": [
+    520,
+    1280
+   ],
+   "size": [
+    380,
+    90
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      46,
+      54
+     ]
+    }
+   ],
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "title": "Krea2 VAE"
+  },
+  {
+   "id": 18,
+   "type": "LoraLoader",
+   "pos": [
+    940,
+    1020
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 31
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      34
+     ]
+    }
+   ],
+   "widgets_values": [
+    "wlop_c1-st4000.safetensors",
+    0.3,
+    0.3
+   ],
+   "title": "LoRA 1 wlop_c1-st4000"
+  },
+  {
+   "id": 19,
+   "type": "LoraLoader",
+   "pos": [
+    940,
+    1150
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 33
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      35
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      36
+     ]
+    }
+   ],
+   "widgets_values": [
+    "light_c1-st2000.safetensors",
+    0.4,
+    1.0
+   ],
+   "title": "LoRA 2 light_c1-st2000"
+  },
+  {
+   "id": 20,
+   "type": "LoraLoader",
+   "pos": [
+    940,
+    1280
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 35
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 36
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      37
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      38
+     ]
+    }
+   ],
+   "widgets_values": [
+    "Krea2Rella_c1-st8000.safetensors",
+    0.4,
+    1.0
+   ],
+   "title": "LoRA 3 Krea2Rella_c1-st8000"
+  },
+  {
+   "id": 21,
+   "type": "LoraLoader",
+   "pos": [
+    940,
+    1410
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 37
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 38
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      39
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      40
+     ]
+    }
+   ],
+   "widgets_values": [
+    "KREA_MIDJ_1.safetensors",
+    0.25,
+    0.25
+   ],
+   "title": "LoRA 4 KREA_MIDJ_1"
+  },
+  {
+   "id": 22,
+   "type": "LoraLoader",
+   "pos": [
+    940,
+    1540
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 39
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      41
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      42
+     ]
+    }
+   ],
+   "widgets_values": [
+    "z3zz4-k2-4_c1-st5000.safetensors",
+    0.55,
+    0.55
+   ],
+   "title": "LoRA 5 z3zz4-k2-4_c1-st5000"
+  },
+  {
+   "id": 23,
+   "type": "LoraLoader",
+   "pos": [
+    940,
+    1670
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 41
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 42
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      49
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      43
+     ]
+    }
+   ],
+   "widgets_values": [
+    "si_(wooupp)_000001000.safetensors",
+    0.25,
+    0.25
+   ],
+   "title": "LoRA 6 si_(wooupp)_000001000"
+  },
+  {
+   "id": 24,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1340,
+    1020
+   ],
+   "size": [
+    480,
+    300
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 43
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      44,
+      50
+     ]
+    }
+   ],
+   "widgets_values": [
+    "modern Japanese anime illustration, high-end semi-realistic painterly rendering, soft airbrushed gradients over visible thick brush strokes, close-up of her face, a shy teasing smile, lips curved upward and gently pressed together, both eyes narrowed into soft crescents while still gazing at the viewer, lower lids slightly raised, identical aqua-teal iris colour and identical iris pattern, identical eyelash count, identical skin tone, identical light direction from the lower left, same head angle and face orientation, hair and bangs unchanged"
+   ],
+   "title": "④ 表情提示词（改这里：眼+嘴的新动作）"
+  },
+  {
+   "id": 25,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    1340,
+    1360
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 44
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      51
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "title": "负向置零（CFG=1 用不到，但 KSampler 必须有）"
+  },
+  {
+   "id": 26,
+   "type": "VAEEncode",
+   "pos": [
+    1340,
+    1450
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 45
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 46
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      47
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "title": "裁切图编码（纯 img2img，靠遮罩限定范围）"
+  },
+  {
+   "id": 27,
+   "type": "SetLatentNoiseMask",
+   "pos": [
+    1340,
+    1540
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SetLatentNoiseMask"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 47
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 48
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      52
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "title": "只重绘遮罩区（眼+嘴）"
+  },
+  {
+   "id": 28,
+   "type": "KSampler",
+   "pos": [
+    1860,
+    1020
+   ],
+   "size": [
+    330,
+    460
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 49
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 50
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 51
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 52
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      53
+     ]
+    }
+   ],
+   "widgets_values": [
+    20251213,
+    "randomize",
+    10,
+    1.0,
+    "euler",
+    "simple",
+    0.6
+   ],
+   "title": "⑤ 采样（denoise：0.55 轻 / 0.60 中默认 / 0.68 重）"
+  },
+  {
+   "id": 29,
+   "type": "VAEDecode",
+   "pos": [
+    1860,
+    1500
+   ],
+   "size": [
+    240,
+    60
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 53
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 54
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      56,
+      59
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "title": "VAE 解码"
+  },
+  {
+   "id": 30,
+   "type": "InpaintStitchImproved",
+   "pos": [
+    1860,
+    1590
+   ],
+   "size": [
+    240,
+    60
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "InpaintStitchImproved"
+   },
+   "inputs": [
+    {
+     "name": "stitcher",
+     "type": "STITCHER",
+     "link": 55
+    },
+    {
+     "name": "inpainted_image",
+     "type": "IMAGE",
+     "link": 56
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      57
+     ]
+    }
+   ],
+   "widgets_values": [],
+   "title": "⑥ 贴回原位（框外像素原样保留）"
+  },
+  {
+   "id": 31,
+   "type": "SaveImage",
+   "pos": [
+    2240,
+    1020
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 57
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "框选表情-成图"
+   ],
+   "title": "成图（最终结果）"
+  },
+  {
+   "id": 32,
+   "type": "SaveImage",
+   "pos": [
+    2240,
+    1580
+   ],
+   "size": [
+    400,
+    430
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 58
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "框选表情-裁剪区"
+   ],
+   "title": "裁剪区预览（进采样前的裁剪，核对眼+嘴都在里面）"
+  },
+  {
+   "id": 34,
+   "type": "SaveImage",
+   "pos": [
+    2240,
+    2040
+   ],
+   "size": [
+    400,
+    430
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 59
+    }
+   ],
+   "outputs": [],
+   "widgets_values": [
+    "框选表情-局部结果"
+   ],
+   "title": "局部结果（贴回前，方便放大看眼睛/嘴巴细节）"
+  },
+  {
+   "id": 33,
+   "type": "Note",
+   "pos": [
+    40,
+    1900
+   ],
+   "size": [
+    470,
+    1250
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    "## 用途\n\n只改**眼睛和嘴巴的动作**，其余像素全部原样保留（脸型、头部朝向、发型、刘海、手、衣服、背景、光影都不动）。\n原理：你在图上手动拖三个框（左眼、右眼、嘴巴）→ 三个框拼成一张白遮罩 → 只在遮罩内重绘 → 按原坐标贴回，框外 = 原图。\n\n## 怎么用\n\n1. `① 上传原图` 换图。\n2. 在 `② 框选` 节点的画布上（背景就是你的原图）**依次画 3 个矩形框**：\n   - **第 1 个框 → 左眼（画面左边那只眼）**：框住眼睑+眼珠+睫毛，留 5–10px 余量，别框进大片脸颊/刘海。\n   - **第 2 个框 → 右眼（画面右边那只眼）**：同理，单独一个框（眼位高低不同也没关系）。\n   - **第 3 个框 → 嘴巴**：框住嘴唇和两侧嘴角（张嘴/嘟嘴要留出上下空间，约 20px）。\n   - **顺序很重要**：左眼 → 右眼 → 嘴巴（程序按第 1/2/3 个框区分）。\n   - 画错了：选中框按 Delete 删掉重画；也可以拖角调整大小。\n   - 为什么眼睛拆成两个框：两只眼一起框时，框里会顺带盖住鼻梁、大片刘海和脸颊，模型会把它们一起重画（容易出现白色高光条）。拆开后每个框只贴着眼周，改动面积最小、最干净。\n3. 改 `④ 表情提示词`：写清楚「眼睛做什么 + 嘴巴做什么」，结尾保留\n   `identical aqua-teal iris colour ... same head angle and face orientation` 稳住瞳色和朝向。\n4. 调 `⑤ KSampler` 的 denoise（建议范围）：\n\n| 想要 | denoise |\n|---|---|\n| 只微调眼神 / 嘴角（最保真，瞳色最稳） | 0.50 – 0.55 |\n| 明显换表情（眯眼坏笑、瞪眼张嘴、嘟嘴） | 0.56 – 0.65（默认 0.60） |\n| 大改（夸张惊讶、咧嘴大笑），框内刘海/皮肤可能被重画 | 0.66 – 0.80 |\n\n5. 运行。先看 `遮罩预览`（3 个白块是否正好盖住左右眼+嘴）和 `框选预览`（框位置对不对），再看 `成图`。\n\n## 为什么这样能保住脸朝向和瞳色\n\n- 框外是 `InpaintStitchImproved` 按原坐标贴回的原图像素，**框外 0 改动** → 脸型/头朝向/发型不可能变。\n- 三个框只盖眼和嘴，鼻梁、脸颊、下颌、眉毛不参与重绘。\n- 框内靠「提示词写死同色虹膜」+「中等偏低 denoise」稳住瞳色；denoise 越低瞳色越稳、改动越小。\n- 遮罩边缘由 `InpaintCropImproved` 的 `mask_blend_pixels=44` 羽化过渡（原 16px 会在大嘴框周围露出矩形色差边），避免矩形硬接缝。\n\n## 注意\n\n- 框画得越大（把半张脸/整张脸框进去），模型能改的地方越多、越容易出高光条纹或改脸型。想保真就把 3 个框收紧到眼、嘴。\n- 运行报 `Bad linked input` 之类错误：多半是框没画完（少于 3 个框），补齐 3 个框再运行。\n- 框内若包含刘海发丝，发丝也会被重画一点（高 denoise 时更明显），眼框上沿贴着睫毛即可减少。\n"
+   ],
+   "title": "📖 说明（双击展开）"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   1,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   3,
+   2,
+   1,
+   3,
+   0,
+   "BOUNDING_BOX"
+  ],
+  [
+   4,
+   2,
+   1,
+   4,
+   0,
+   "BOUNDING_BOX"
+  ],
+  [
+   5,
+   2,
+   1,
+   35,
+   0,
+   "BOUNDING_BOX"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   0,
+   "INT"
+  ],
+  [
+   7,
+   5,
+   1,
+   6,
+   1,
+   "INT"
+  ],
+  [
+   8,
+   3,
+   2,
+   7,
+   0,
+   "INT"
+  ],
+  [
+   9,
+   3,
+   3,
+   7,
+   1,
+   "INT"
+  ],
+  [
+   10,
+   6,
+   0,
+   8,
+   0,
+   "MASK"
+  ],
+  [
+   11,
+   7,
+   0,
+   8,
+   1,
+   "MASK"
+  ],
+  [
+   12,
+   3,
+   0,
+   8,
+   2,
+   "INT"
+  ],
+  [
+   13,
+   3,
+   1,
+   8,
+   3,
+   "INT"
+  ],
+  [
+   14,
+   4,
+   2,
+   9,
+   0,
+   "INT"
+  ],
+  [
+   15,
+   4,
+   3,
+   9,
+   1,
+   "INT"
+  ],
+  [
+   16,
+   8,
+   0,
+   10,
+   0,
+   "MASK"
+  ],
+  [
+   17,
+   9,
+   0,
+   10,
+   1,
+   "MASK"
+  ],
+  [
+   18,
+   4,
+   0,
+   10,
+   2,
+   "INT"
+  ],
+  [
+   19,
+   4,
+   1,
+   10,
+   3,
+   "INT"
+  ],
+  [
+   20,
+   35,
+   2,
+   36,
+   0,
+   "INT"
+  ],
+  [
+   21,
+   35,
+   3,
+   36,
+   1,
+   "INT"
+  ],
+  [
+   22,
+   10,
+   0,
+   37,
+   0,
+   "MASK"
+  ],
+  [
+   23,
+   36,
+   0,
+   37,
+   1,
+   "MASK"
+  ],
+  [
+   24,
+   35,
+   0,
+   37,
+   2,
+   "INT"
+  ],
+  [
+   25,
+   35,
+   1,
+   37,
+   3,
+   "INT"
+  ],
+  [
+   26,
+   1,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   27,
+   37,
+   0,
+   11,
+   1,
+   "MASK"
+  ],
+  [
+   28,
+   37,
+   0,
+   12,
+   0,
+   "MASK"
+  ],
+  [
+   29,
+   12,
+   0,
+   13,
+   0,
+   "IMAGE"
+  ],
+  [
+   30,
+   2,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   31,
+   15,
+   0,
+   18,
+   0,
+   "MODEL"
+  ],
+  [
+   32,
+   16,
+   0,
+   18,
+   1,
+   "CLIP"
+  ],
+  [
+   33,
+   18,
+   0,
+   19,
+   0,
+   "MODEL"
+  ],
+  [
+   34,
+   18,
+   1,
+   19,
+   1,
+   "CLIP"
+  ],
+  [
+   35,
+   19,
+   0,
+   20,
+   0,
+   "MODEL"
+  ],
+  [
+   36,
+   19,
+   1,
+   20,
+   1,
+   "CLIP"
+  ],
+  [
+   37,
+   20,
+   0,
+   21,
+   0,
+   "MODEL"
+  ],
+  [
+   38,
+   20,
+   1,
+   21,
+   1,
+   "CLIP"
+  ],
+  [
+   39,
+   21,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   40,
+   21,
+   1,
+   22,
+   1,
+   "CLIP"
+  ],
+  [
+   41,
+   22,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   42,
+   22,
+   1,
+   23,
+   1,
+   "CLIP"
+  ],
+  [
+   43,
+   23,
+   1,
+   24,
+   0,
+   "CLIP"
+  ],
+  [
+   44,
+   24,
+   0,
+   25,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   45,
+   11,
+   1,
+   26,
+   0,
+   "IMAGE"
+  ],
+  [
+   46,
+   17,
+   0,
+   26,
+   1,
+   "VAE"
+  ],
+  [
+   47,
+   26,
+   0,
+   27,
+   0,
+   "LATENT"
+  ],
+  [
+   48,
+   11,
+   2,
+   27,
+   1,
+   "MASK"
+  ],
+  [
+   49,
+   23,
+   0,
+   28,
+   0,
+   "MODEL"
+  ],
+  [
+   50,
+   24,
+   0,
+   28,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   51,
+   25,
+   0,
+   28,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   52,
+   27,
+   0,
+   28,
+   3,
+   "LATENT"
+  ],
+  [
+   53,
+   28,
+   0,
+   29,
+   0,
+   "LATENT"
+  ],
+  [
+   54,
+   17,
+   0,
+   29,
+   1,
+   "VAE"
+  ],
+  [
+   55,
+   11,
+   0,
+   30,
+   0,
+   "STITCHER"
+  ],
+  [
+   56,
+   29,
+   0,
+   30,
+   1,
+   "IMAGE"
+  ],
+  [
+   57,
+   30,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   58,
+   11,
+   1,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   59,
+   29,
+   0,
+   34,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "① 上传 + ② 手动拖 3 个框（左眼、右眼、嘴）",
+   "bounding": [
+    20,
+    20,
+    470,
+    1870
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "3 个框 → 遮罩（自动，无需改）",
+   "bounding": [
+    500,
+    20,
+    1040,
+    1000
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Krea2 模型 + 6 风格 LoRA",
+   "bounding": [
+    500,
+    960,
+    820,
+    900
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "提示词 / 采样 / 贴回 / 输出",
+   "bounding": [
+    1320,
+    960,
+    1440,
+    1580
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "③ 裁切 + 预览",
+   "bounding": [
+    1540,
+    20,
+    440,
+    1850
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

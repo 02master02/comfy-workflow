@@ -1,0 +1,2606 @@
+{
+ "id": "e5e46997-19fe-40da-b765-af1610b371be",
+ "revision": 0,
+ "last_node_id": 48,
+ "last_link_id": 82,
+ "nodes": [
+  {
+   "id": 10,
+   "type": "UNETLoader",
+   "pos": [
+    40,
+    80
+   ],
+   "size": [
+    430,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "chatrlabs_qwen21_s90000_int8convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    40,
+    200
+   ],
+   "size": [
+    430,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      3,
+      13,
+      23,
+      33,
+      43,
+      53,
+      63,
+      73
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_8b_int8_convrot.safetensors",
+    "qwen_image",
+    "default"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "VAELoader",
+   "pos": [
+    40,
+    350
+   ],
+   "size": [
+    430,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      5,
+      11,
+      15,
+      21,
+      25,
+      31,
+      35,
+      41,
+      45,
+      51,
+      55,
+      61,
+      65,
+      71,
+      75,
+      81
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_2.1_vae_bf16.safetensors"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "QwenImage21Cache",
+   "pos": [
+    530,
+    100
+   ],
+   "size": [
+    280,
+    90
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "QwenImage21Cache"
+   },
+   "widgets_values": [
+    "auto",
+    "default"
+   ]
+  },
+  {
+   "id": 14,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    530,
+    235
+   ],
+   "size": [
+    430,
+    82
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6,
+      16,
+      26,
+      36,
+      46,
+      56,
+      66,
+      76
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "Qwen2.1 一致性无偏移_GH_V1.0.safetensors",
+    0.7
+   ],
+   "title": "可选：一致性无偏移 LoRA（默认旁路，Ctrl+B 启用）",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 15,
+   "type": "LoadImage",
+   "pos": [
+    530,
+    390
+   ],
+   "size": [
+    340,
+    330
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      4,
+      14,
+      24,
+      34,
+      44,
+      54,
+      64,
+      74
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "_expr_src.png",
+    "image"
+   ],
+   "title": "① 角色参考图（换图改这里）",
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 16,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    470
+   ],
+   "size": [
+    460,
+    760
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "# Qwen2.1 角色表情批量（单张 · 8 连发）\n\n**一次入队 = 顺序出 8 张不同表情**，共享同一套模型/参考图，每张约 30s。\n\n## 怎么用\n1. 最左 `① 角色参考图` 节点：换成你的角色图（建议半身/脸占画面 1/3 以上）。\n2. 每个分支的紫色提示词框 = 一个表情，直接改文字即可。\n3. 点 **Run（队列）** → 依次出 8 张，存到 `output/qwexpr/`。\n4. 想换表情组合：改各分支的提示词框；想增减分支：复制/删除整组（编码器+采样器+解码+存图）。\n5. 每次入队建议换个 seed（或把 KSampler 的 fixed 改 randomize）。\n\n## 参数（官方标准，别改）\n25 步 · euler · simple · CFG 1.0 · resolution 1024 · 负面提示词留空。\n8 步 Turbo 档实测会掉写实度/糊字/漂移，不用。\n\n## 可选 LoRA\n左侧 `一致性无偏移 LoRA` 默认 **旁路（紫色）**。若发现脸有轻微偏移，选中它按 Ctrl+B 启用，强度 0.7。\n表情专用 LoRA（需自行去 CivitAI 下载，放到 models/loras）：\n- Expressions Sheet（ladaagency）：3×2 表情图鉴直出，触发词见其模型页\n- Q21 Emote V1（AirbagGuy）：短语式表情控制，建议强度 0.25–0.5（作者自认过拟合）\n本机目前没有安装这两款。\n\n## 提示词写法\n`只修改图中女孩的表情：<眉/眼/嘴/脸颊的具体变化>。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。`\n只写“开心一点”效果会弱；把眉毛、眼睛、嘴巴、脸颊分别写清楚最稳。\n"
+   ],
+   "title": "使用说明",
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 17,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    80
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 4
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：嘴角轻轻上扬成柔和的微笑，眼睛微微弯起带出笑意，眼神温柔地看向镜头，眉毛放松舒展。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "01 · 温柔微笑",
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 18,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    80
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 温柔微笑"
+  },
+  {
+   "id": 19,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    260
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 20,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    120
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/smile_soft"
+   ],
+   "title": "存图 · 温柔微笑"
+  },
+  {
+   "id": 21,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    770
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 13
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      17
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：眼睛笑得弯成月牙、微微眯起，嘴巴大张露出上排牙齿和一点舌头，眉毛舒展上扬，脸颊带出笑肌。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "02 · 开怀大笑",
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 22,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    770
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 17
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 开怀大笑"
+  },
+  {
+   "id": 23,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    950
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 20
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      22
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 24,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    810
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 22
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/laugh"
+   ],
+   "title": "存图 · 开怀大笑"
+  },
+  {
+   "id": 25,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    1460
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 23
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      27
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      28
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：双眼睁大、瞳孔微缩，眉毛高高抬起，嘴巴张成“O”形，下巴略微收紧。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "03 · 惊讶张嘴",
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 26,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    1460
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 26
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 27
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 28
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 惊讶张嘴"
+  },
+  {
+   "id": 27,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    1640
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 30
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      32
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 28,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    1500
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 32
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/surprised"
+   ],
+   "title": "存图 · 惊讶张嘴"
+  },
+  {
+   "id": 29,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    1120,
+    2150
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 33
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 34
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      37
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      38
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：脸颊与鼻尖泛起大片红晕，眉毛微蹙，眼神躲闪略微下垂，嘴唇抿成小小的波浪形。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "04 · 害羞脸红",
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 30,
+   "type": "KSampler",
+   "pos": [
+    1680,
+    2150
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 36
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 37
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 38
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 39
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 害羞脸红"
+  },
+  {
+   "id": 31,
+   "type": "VAEDecode",
+   "pos": [
+    2050,
+    2330
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 40
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      42
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 32,
+   "type": "SaveImage",
+   "pos": [
+    2290,
+    2190
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 42
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/shy"
+   ],
+   "title": "存图 · 害羞脸红"
+  },
+  {
+   "id": 33,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2900,
+    80
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 43
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 44
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      47
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      48
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      49
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：眉头紧锁向下压，眼睛瞪视镜头，脸颊微微鼓起，嘴唇抿紧成向下撇的不满弧度。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "05 · 生气鼓腮",
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 34,
+   "type": "KSampler",
+   "pos": [
+    3460,
+    80
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 46
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 47
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 48
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 49
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 生气鼓腮"
+  },
+  {
+   "id": 35,
+   "type": "VAEDecode",
+   "pos": [
+    3830,
+    260
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 50
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 51
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      52
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 36,
+   "type": "SaveImage",
+   "pos": [
+    4070,
+    120
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 52
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/angry"
+   ],
+   "title": "存图 · 生气鼓腮"
+  },
+  {
+   "id": 37,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2900,
+    770
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 53
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 54
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      57
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      58
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      59
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：八字眉、眉尾下垂，眼睛湿润含着泪光，眼神委屈地向上看，下唇微微撅起上翘。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "06 · 委屈巴巴",
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 38,
+   "type": "KSampler",
+   "pos": [
+    3460,
+    770
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 56
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 57
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 58
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      60
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 委屈巴巴"
+  },
+  {
+   "id": 39,
+   "type": "VAEDecode",
+   "pos": [
+    3830,
+    950
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 60
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 61
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      62
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 40,
+   "type": "SaveImage",
+   "pos": [
+    4070,
+    810
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 62
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/sulk"
+   ],
+   "title": "存图 · 委屈巴巴"
+  },
+  {
+   "id": 41,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2900,
+    1460
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 63
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 64
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      67
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      68
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      69
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：只闭上画面右侧的那只眼睛做一个俏皮的眨眼，画面左侧的眼睛保持睁开并看向镜头，嘴角上扬露出微笑。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "07 · 单眼眨眼",
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 42,
+   "type": "KSampler",
+   "pos": [
+    3460,
+    1460
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 66
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 67
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 68
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 69
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      70
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 单眼眨眼"
+  },
+  {
+   "id": 43,
+   "type": "VAEDecode",
+   "pos": [
+    3830,
+    1640
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 70
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 71
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      72
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 44,
+   "type": "SaveImage",
+   "pos": [
+    4070,
+    1500
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 72
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/wink"
+   ],
+   "title": "存图 · 单眼眨眼"
+  },
+  {
+   "id": 45,
+   "type": "TextEncodeQwenImage21",
+   "pos": [
+    2900,
+    2150
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 73
+    },
+    {
+     "name": "images",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "images.image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 74
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "shape": 7,
+     "link": 75
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      77
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      78
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImage21"
+   },
+   "widgets_values": [
+    "只修改图中女孩的表情：双眼眯成半闭的睡眼，眼角带一点泪光，嘴巴张大成一个椭圆形的哈欠，头微微后仰。她的脸型、脸部朝向、发型、姿势与手势、服装、背景和画风都完全保持不变。",
+    "",
+    1024
+   ],
+   "title": "08 · 打哈欠",
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 46,
+   "type": "KSampler",
+   "pos": [
+    3460,
+    2150
+   ],
+   "size": [
+    330,
+    340
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 76
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 77
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 78
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 79
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      80
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20251213,
+    "fixed",
+    25,
+    1.0,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "采样 · 打哈欠"
+  },
+  {
+   "id": 47,
+   "type": "VAEDecode",
+   "pos": [
+    3830,
+    2330
+   ],
+   "size": [
+    210,
+    70
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 80
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 81
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      82
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 48,
+   "type": "SaveImage",
+   "pos": [
+    4070,
+    2190
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 82
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "qwexpr/yawn"
+   ],
+   "title": "存图 · 打哈欠"
+  }
+ ],
+ "links": [
+  [
+   1,
+   10,
+   0,
+   13,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   13,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   11,
+   0,
+   17,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   15,
+   0,
+   17,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   12,
+   0,
+   17,
+   3,
+   "VAE"
+  ],
+  [
+   6,
+   14,
+   0,
+   18,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   17,
+   0,
+   18,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   17,
+   1,
+   18,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   17,
+   2,
+   18,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   18,
+   0,
+   19,
+   0,
+   "LATENT"
+  ],
+  [
+   11,
+   12,
+   0,
+   19,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   19,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   11,
+   0,
+   21,
+   0,
+   "CLIP"
+  ],
+  [
+   14,
+   15,
+   0,
+   21,
+   2,
+   "IMAGE"
+  ],
+  [
+   15,
+   12,
+   0,
+   21,
+   3,
+   "VAE"
+  ],
+  [
+   16,
+   14,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   21,
+   0,
+   22,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   18,
+   21,
+   1,
+   22,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   21,
+   2,
+   22,
+   3,
+   "LATENT"
+  ],
+  [
+   20,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   21,
+   12,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   23,
+   11,
+   0,
+   25,
+   0,
+   "CLIP"
+  ],
+  [
+   24,
+   15,
+   0,
+   25,
+   2,
+   "IMAGE"
+  ],
+  [
+   25,
+   12,
+   0,
+   25,
+   3,
+   "VAE"
+  ],
+  [
+   26,
+   14,
+   0,
+   26,
+   0,
+   "MODEL"
+  ],
+  [
+   27,
+   25,
+   0,
+   26,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   28,
+   25,
+   1,
+   26,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   29,
+   25,
+   2,
+   26,
+   3,
+   "LATENT"
+  ],
+  [
+   30,
+   26,
+   0,
+   27,
+   0,
+   "LATENT"
+  ],
+  [
+   31,
+   12,
+   0,
+   27,
+   1,
+   "VAE"
+  ],
+  [
+   32,
+   27,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   33,
+   11,
+   0,
+   29,
+   0,
+   "CLIP"
+  ],
+  [
+   34,
+   15,
+   0,
+   29,
+   2,
+   "IMAGE"
+  ],
+  [
+   35,
+   12,
+   0,
+   29,
+   3,
+   "VAE"
+  ],
+  [
+   36,
+   14,
+   0,
+   30,
+   0,
+   "MODEL"
+  ],
+  [
+   37,
+   29,
+   0,
+   30,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   38,
+   29,
+   1,
+   30,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   39,
+   29,
+   2,
+   30,
+   3,
+   "LATENT"
+  ],
+  [
+   40,
+   30,
+   0,
+   31,
+   0,
+   "LATENT"
+  ],
+  [
+   41,
+   12,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   42,
+   31,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   43,
+   11,
+   0,
+   33,
+   0,
+   "CLIP"
+  ],
+  [
+   44,
+   15,
+   0,
+   33,
+   2,
+   "IMAGE"
+  ],
+  [
+   45,
+   12,
+   0,
+   33,
+   3,
+   "VAE"
+  ],
+  [
+   46,
+   14,
+   0,
+   34,
+   0,
+   "MODEL"
+  ],
+  [
+   47,
+   33,
+   0,
+   34,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   48,
+   33,
+   1,
+   34,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   49,
+   33,
+   2,
+   34,
+   3,
+   "LATENT"
+  ],
+  [
+   50,
+   34,
+   0,
+   35,
+   0,
+   "LATENT"
+  ],
+  [
+   51,
+   12,
+   0,
+   35,
+   1,
+   "VAE"
+  ],
+  [
+   52,
+   35,
+   0,
+   36,
+   0,
+   "IMAGE"
+  ],
+  [
+   53,
+   11,
+   0,
+   37,
+   0,
+   "CLIP"
+  ],
+  [
+   54,
+   15,
+   0,
+   37,
+   2,
+   "IMAGE"
+  ],
+  [
+   55,
+   12,
+   0,
+   37,
+   3,
+   "VAE"
+  ],
+  [
+   56,
+   14,
+   0,
+   38,
+   0,
+   "MODEL"
+  ],
+  [
+   57,
+   37,
+   0,
+   38,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   58,
+   37,
+   1,
+   38,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   59,
+   37,
+   2,
+   38,
+   3,
+   "LATENT"
+  ],
+  [
+   60,
+   38,
+   0,
+   39,
+   0,
+   "LATENT"
+  ],
+  [
+   61,
+   12,
+   0,
+   39,
+   1,
+   "VAE"
+  ],
+  [
+   62,
+   39,
+   0,
+   40,
+   0,
+   "IMAGE"
+  ],
+  [
+   63,
+   11,
+   0,
+   41,
+   0,
+   "CLIP"
+  ],
+  [
+   64,
+   15,
+   0,
+   41,
+   2,
+   "IMAGE"
+  ],
+  [
+   65,
+   12,
+   0,
+   41,
+   3,
+   "VAE"
+  ],
+  [
+   66,
+   14,
+   0,
+   42,
+   0,
+   "MODEL"
+  ],
+  [
+   67,
+   41,
+   0,
+   42,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   68,
+   41,
+   1,
+   42,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   69,
+   41,
+   2,
+   42,
+   3,
+   "LATENT"
+  ],
+  [
+   70,
+   42,
+   0,
+   43,
+   0,
+   "LATENT"
+  ],
+  [
+   71,
+   12,
+   0,
+   43,
+   1,
+   "VAE"
+  ],
+  [
+   72,
+   43,
+   0,
+   44,
+   0,
+   "IMAGE"
+  ],
+  [
+   73,
+   11,
+   0,
+   45,
+   0,
+   "CLIP"
+  ],
+  [
+   74,
+   15,
+   0,
+   45,
+   2,
+   "IMAGE"
+  ],
+  [
+   75,
+   12,
+   0,
+   45,
+   3,
+   "VAE"
+  ],
+  [
+   76,
+   14,
+   0,
+   46,
+   0,
+   "MODEL"
+  ],
+  [
+   77,
+   45,
+   0,
+   46,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   78,
+   45,
+   1,
+   46,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   79,
+   45,
+   2,
+   46,
+   3,
+   "LATENT"
+  ],
+  [
+   80,
+   46,
+   0,
+   47,
+   0,
+   "LATENT"
+  ],
+  [
+   81,
+   12,
+   0,
+   47,
+   1,
+   "VAE"
+  ],
+  [
+   82,
+   47,
+   0,
+   48,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "title": "模型 & 参考图（全批共享）",
+   "bounding": [
+    20,
+    40,
+    880,
+    1220
+   ],
+   "color": "#3f789e",
+   "font_size": 26,
+   "font": "Arial"
+  },
+  {
+   "title": "表情分支：每个分支 = 1 张成图（独立提示词/采样/存图）",
+   "bounding": [
+    1080,
+    30,
+    3500,
+    2800
+   ],
+   "color": "#8A8",
+   "font_size": 26,
+   "font": "Arial"
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

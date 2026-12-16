@@ -1,0 +1,1396 @@
+{
+ "id": "bc935346-6d9a-5e4b-b27f-8a5568e0d063",
+ "revision": 0,
+ "last_node_id": 4,
+ "last_link_id": 29,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    220
+   ],
+   "size": [
+    420,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      1
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "1. DROP YOUR PHOTO HERE",
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "_expr_src.png",
+    "image"
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 2,
+   "type": "5ed550e2-7071-5ccb-8d0c-21e76eab7693",
+   "pos": [
+    450,
+    220
+   ],
+   "size": [
+    460,
+    520
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "photo",
+     "localized_name": "photo",
+     "name": "photo",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "label": "strength",
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "label": "prompt",
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "label": "sheet",
+     "localized_name": "sheet",
+     "name": "sheet",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "title": "Make Expressions Sheet",
+   "properties": {},
+   "widgets_values": [
+    1.0,
+    "把这张照片变成一张 3×2 的表情设定图：浅灰纯色背景上排列着同一个女孩的六个头肩特写，从左到右、从上到下依次是：平静自然、温柔微笑、张嘴大笑、生气皱眉、惊讶张嘴、单眼眨眼吐舌头。格子之间用细白线分隔，六格里的角色脸型、发型和服装完全一致；不要出现任何文字。"
+   ],
+   "color": "#323",
+   "bgcolor": "#535"
+  },
+  {
+   "id": 3,
+   "type": "SaveImage",
+   "pos": [
+    940,
+    220
+   ],
+   "size": [
+    440,
+    520
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "title": "2. YOUR SHEET",
+   "properties": {
+    "Node name for S&R": "SaveImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "qwexpr_sheet/exprsheet"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 4,
+   "type": "Note",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    1380,
+    190
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "READ ME",
+   "properties": {},
+   "widgets_values": [
+    "表情图鉴 LoRA（Expressions Sheet）×1.0 · 官方标准参数 25 步 / euler / simple / CFG 1 / euler\n1. 蓝色框 LoadImage 换成你的角色照片/半身图（脸部占画面 1/3 以上）。\n2. 紫色框提示词默认是中文 6 表情版本（平静/微笑/大笑/生气/惊讶/单眼眨眼吐舌），直接 Run 即可；\n   原作者英文原版提示词（训练触发词，写真更稳）：\n   turn this photo into a facial expression sheet: a 3x2 grid of head-and-shoulders close-ups of her on a plain grey background, showing a neutral face, a soft smile, a big open-mouth laugh, an angry frown, a surprised open mouth, and a wink with her tongue out\n3. 输出 1344×768 横版 3×2 图鉴，自动存到 output/qwexpr_sheet/。\n4. 模型名已换成本机 chatrlabs_qwen21_s90000_int8convrot（UNET）、qwen3vl_8b_int8_convrot（CLIP）、qwen_image_2.1_vae_bf16（VAE）。\n5. 换种子/重抽：改 KSampler 的 seed 或点 randomize；单格崩了直接重跑即可。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 1.0,
+   "offset": [
+    90,
+    150
+   ]
+  }
+ },
+ "version": 0.4,
+ "definitions": {
+  "subgraphs": [
+   {
+    "id": "5ed550e2-7071-5ccb-8d0c-21e76eab7693",
+    "version": 1,
+    "state": {
+     "lastGroupId": 3,
+     "lastNodeId": 111,
+     "lastLinkId": 29,
+     "lastRerouteId": 0
+    },
+    "revision": 0,
+    "config": {},
+    "name": "Make Expressions Sheet",
+    "description": "Turns one photo into the sheet. Only strength and prompt are meant to be changed.",
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      -260,
+      680,
+      120,
+      100
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      2560,
+      0,
+      120,
+      60
+     ]
+    },
+    "inputs": [
+     {
+      "id": "dc2d5c52-11e4-56d4-801c-19ce2cb2b9b2",
+      "name": "photo",
+      "type": "IMAGE",
+      "linkIds": [
+       14,
+       15
+      ],
+      "localized_name": "photo",
+      "label": "photo",
+      "pos": [
+       -160,
+       700
+      ]
+     },
+     {
+      "id": "0e3ce723-921f-542d-b254-64ec0d846f8c",
+      "name": "strength",
+      "type": "FLOAT",
+      "linkIds": [
+       27
+      ],
+      "localized_name": "strength",
+      "label": "strength",
+      "pos": [
+       -160,
+       740
+      ]
+     },
+     {
+      "id": "21637e1d-6f32-5550-881a-2ce90eae1faf",
+      "name": "prompt",
+      "type": "STRING",
+      "linkIds": [
+       28
+      ],
+      "localized_name": "prompt",
+      "label": "prompt",
+      "pos": [
+       -160,
+       760
+      ]
+     }
+    ],
+    "outputs": [
+     {
+      "id": "425e9fdf-f7c6-5fdb-8fb5-f98f14ceb677",
+      "name": "sheet",
+      "type": "IMAGE",
+      "linkIds": [
+       29
+      ],
+      "localized_name": "sheet",
+      "label": "sheet",
+      "pos": [
+       2580,
+       20
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 101,
+      "type": "UNETLoader",
+      "pos": [
+       0,
+       0
+      ],
+      "size": [
+       380,
+       110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "unet_name",
+        "name": "unet_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "unet_name"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "weight_dtype",
+        "name": "weight_dtype",
+        "type": "COMBO",
+        "widget": {
+         "name": "weight_dtype"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MODEL",
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         11
+        ]
+       }
+      ],
+      "title": "Qwen Image 2.1 (base, int8)",
+      "properties": {
+       "Node name for S&R": "UNETLoader",
+       "cnr_id": "comfy-core",
+       "models": [
+        {
+         "name": "qwen_image_2.1_int8_convrot.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+         "directory": "diffusion_models"
+        }
+       ]
+      },
+      "widgets_values": [
+       "chatrlabs_qwen21_s90000_int8convrot.safetensors",
+       "default"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 102,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+       420,
+       0
+      ],
+      "size": [
+       380,
+       110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "model",
+        "name": "model",
+        "type": "MODEL",
+        "link": 11
+       },
+       {
+        "localized_name": "lora_name",
+        "name": "lora_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "lora_name"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "strength_model",
+        "name": "strength_model",
+        "type": "FLOAT",
+        "link": 12,
+        "widget": {
+         "name": "strength_model"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MODEL",
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         13
+        ]
+       }
+      ],
+      "title": "LoRA",
+      "properties": {
+       "Node name for S&R": "LoraLoaderModelOnly",
+       "cnr_id": "comfy-core",
+       "models": [
+        {
+         "name": "expressions_qwen_edit.safetensors",
+         "url": "https://civitai.com/api/download/models/3404184",
+         "directory": "loras"
+        }
+       ]
+      },
+      "widgets_values": [
+       "expressions_qwen_edit.safetensors"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 112,
+      "type": "PrimitiveFloat",
+      "pos": [
+       420,
+       140
+      ],
+      "size": [
+       380,
+       60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "value",
+        "name": "value",
+        "type": "FLOAT",
+        "widget": {
+         "name": "value"
+        },
+        "link": 27
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "FLOAT",
+        "name": "FLOAT",
+        "type": "FLOAT",
+        "links": [
+         12
+        ]
+       }
+      ],
+      "title": "LoRA strength (1.0 is tested)",
+      "properties": {
+       "Node name for S&R": "PrimitiveFloat",
+       "cnr_id": "comfy-core",
+       "min": 0,
+       "max": 2,
+       "step": 0.05,
+       "round": 0.01,
+       "precision": 2
+      },
+      "widgets_values": [
+       1.0
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 103,
+      "type": "QwenImage21Cache",
+      "pos": [
+       840,
+       0
+      ],
+      "size": [
+       380,
+       110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "model",
+        "name": "model",
+        "type": "MODEL",
+        "link": 13
+       },
+       {
+        "localized_name": "device",
+        "name": "device",
+        "type": "COMBO",
+        "widget": {
+         "name": "device"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "dtype",
+        "name": "dtype",
+        "type": "COMBO",
+        "widget": {
+         "name": "dtype"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "MODEL",
+        "name": "MODEL",
+        "type": "MODEL",
+        "links": [
+         21
+        ]
+       }
+      ],
+      "title": "Speed cache",
+      "properties": {
+       "Node name for S&R": "QwenImage21Cache",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       "auto",
+       "default"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 104,
+      "type": "CLIPLoader",
+      "pos": [
+       0,
+       230
+      ],
+      "size": [
+       380,
+       130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "clip_name",
+        "name": "clip_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "clip_name"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "type",
+        "name": "type",
+        "type": "COMBO",
+        "widget": {
+         "name": "type"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "device",
+        "name": "device",
+        "type": "COMBO",
+        "widget": {
+         "name": "device"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "CLIP",
+        "name": "CLIP",
+        "type": "CLIP",
+        "links": [
+         18
+        ]
+       }
+      ],
+      "title": "Text encoder",
+      "properties": {
+       "Node name for S&R": "CLIPLoader",
+       "cnr_id": "comfy-core",
+       "models": [
+        {
+         "name": "qwen3vl_8b_int8_convrot.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+         "directory": "text_encoders"
+        }
+       ]
+      },
+      "widgets_values": [
+       "qwen3vl_8b_int8_convrot.safetensors",
+       "qwen_image",
+       "default"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 105,
+      "type": "VAELoader",
+      "pos": [
+       420,
+       230
+      ],
+      "size": [
+       380,
+       90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "vae_name",
+        "name": "vae_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "vae_name"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "VAE",
+        "name": "VAE",
+        "type": "VAE",
+        "links": [
+         19,
+         26
+        ]
+       }
+      ],
+      "title": "VAE",
+      "properties": {
+       "Node name for S&R": "VAELoader",
+       "cnr_id": "comfy-core",
+       "models": [
+        {
+         "name": "qwen_image_2.1_vae_bf16.safetensors",
+         "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+         "directory": "vae"
+        }
+       ]
+      },
+      "widgets_values": [
+       "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 106,
+      "type": "ResizeAndPadImage",
+      "pos": [
+       0,
+       640
+      ],
+      "size": [
+       380,
+       180
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 14
+       },
+       {
+        "localized_name": "target_width",
+        "name": "target_width",
+        "type": "INT",
+        "widget": {
+         "name": "target_width"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "target_height",
+        "name": "target_height",
+        "type": "INT",
+        "widget": {
+         "name": "target_height"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "padding_color",
+        "name": "padding_color",
+        "type": "COMBO",
+        "widget": {
+         "name": "padding_color"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "interpolation",
+        "name": "interpolation",
+        "type": "COMBO",
+        "widget": {
+         "name": "interpolation"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         16
+        ]
+       }
+      ],
+      "title": "Fit photo (black edges)",
+      "properties": {
+       "Node name for S&R": "ResizeAndPadImage",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       1344,
+       768,
+       "black",
+       "lanczos"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 107,
+      "type": "ResizeAndPadImage",
+      "pos": [
+       420,
+       640
+      ],
+      "size": [
+       380,
+       180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "image",
+        "name": "image",
+        "type": "IMAGE",
+        "link": 15
+       },
+       {
+        "localized_name": "target_width",
+        "name": "target_width",
+        "type": "INT",
+        "widget": {
+         "name": "target_width"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "target_height",
+        "name": "target_height",
+        "type": "INT",
+        "widget": {
+         "name": "target_height"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "padding_color",
+        "name": "padding_color",
+        "type": "COMBO",
+        "widget": {
+         "name": "padding_color"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "interpolation",
+        "name": "interpolation",
+        "type": "COMBO",
+        "widget": {
+         "name": "interpolation"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         17
+        ]
+       }
+      ],
+      "title": "Fit photo (white edges)",
+      "properties": {
+       "Node name for S&R": "ResizeAndPadImage",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       1344,
+       768,
+       "white",
+       "lanczos"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 108,
+      "type": "ImageBlend",
+      "pos": [
+       840,
+       640
+      ],
+      "size": [
+       380,
+       150
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "image1",
+        "name": "image1",
+        "type": "IMAGE",
+        "link": 16
+       },
+       {
+        "localized_name": "image2",
+        "name": "image2",
+        "type": "IMAGE",
+        "link": 17
+       },
+       {
+        "localized_name": "blend_factor",
+        "name": "blend_factor",
+        "type": "FLOAT",
+        "widget": {
+         "name": "blend_factor"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "blend_mode",
+        "name": "blend_mode",
+        "type": "COMBO",
+        "widget": {
+         "name": "blend_mode"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         20
+        ]
+       }
+      ],
+      "title": "Grey 128 edges",
+      "properties": {
+       "Node name for S&R": "ImageBlend",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       0.5019607843137255,
+       "normal"
+      ],
+      "color": "#333",
+      "bgcolor": "#444"
+     },
+     {
+      "id": 109,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+       1320,
+       0
+      ],
+      "size": [
+       460,
+       600
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "clip",
+        "name": "clip",
+        "type": "CLIP",
+        "link": 18
+       },
+       {
+        "localized_name": "prompt",
+        "name": "prompt",
+        "type": "STRING",
+        "widget": {
+         "name": "prompt"
+        },
+        "link": 28
+       },
+       {
+        "localized_name": "negative_prompt",
+        "name": "negative_prompt",
+        "type": "STRING",
+        "widget": {
+         "name": "negative_prompt"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "resolution",
+        "name": "resolution",
+        "type": "INT",
+        "widget": {
+         "name": "resolution"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "images.image_1",
+        "name": "images.image_1",
+        "type": "IMAGE",
+        "link": 20
+       },
+       {
+        "localized_name": "vae",
+        "name": "vae",
+        "type": "VAE",
+        "link": 19
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "positive",
+        "name": "positive",
+        "type": "CONDITIONING",
+        "links": [
+         22
+        ]
+       },
+       {
+        "localized_name": "negative",
+        "name": "negative",
+        "type": "CONDITIONING",
+        "links": [
+         23
+        ]
+       },
+       {
+        "localized_name": "latent",
+        "name": "latent",
+        "type": "LATENT",
+        "links": [
+         24
+        ]
+       }
+      ],
+      "title": "Baked-in prompt",
+      "properties": {
+       "Node name for S&R": "TextEncodeQwenImage21",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       "turn this photo into a facial expression sheet: a 3x2 grid of head-and-shoulders close-ups of her on a plain grey background, showing a neutral face, a soft smile, a big open-mouth laugh, an angry frown, a surprised open mouth, and a wink with her tongue out",
+       "",
+       0
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+     },
+     {
+      "id": 110,
+      "type": "KSampler",
+      "pos": [
+       1840,
+       0
+      ],
+      "size": [
+       340,
+       560
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "model",
+        "name": "model",
+        "type": "MODEL",
+        "link": 21
+       },
+       {
+        "localized_name": "seed",
+        "name": "seed",
+        "type": "INT",
+        "widget": {
+         "name": "seed"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "steps",
+        "name": "steps",
+        "type": "INT",
+        "widget": {
+         "name": "steps"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "cfg",
+        "name": "cfg",
+        "type": "FLOAT",
+        "widget": {
+         "name": "cfg"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "sampler_name",
+        "name": "sampler_name",
+        "type": "COMBO",
+        "widget": {
+         "name": "sampler_name"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "scheduler",
+        "name": "scheduler",
+        "type": "COMBO",
+        "widget": {
+         "name": "scheduler"
+        },
+        "link": null
+       },
+       {
+        "localized_name": "positive",
+        "name": "positive",
+        "type": "CONDITIONING",
+        "link": 22
+       },
+       {
+        "localized_name": "negative",
+        "name": "negative",
+        "type": "CONDITIONING",
+        "link": 23
+       },
+       {
+        "localized_name": "latent_image",
+        "name": "latent_image",
+        "type": "LATENT",
+        "link": 24
+       },
+       {
+        "localized_name": "denoise",
+        "name": "denoise",
+        "type": "FLOAT",
+        "widget": {
+         "name": "denoise"
+        },
+        "link": null
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "LATENT",
+        "name": "LATENT",
+        "type": "LATENT",
+        "links": [
+         25
+        ]
+       }
+      ],
+      "title": "Sampler (25 steps, CFG 1)",
+      "properties": {
+       "Node name for S&R": "KSampler",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [
+       42,
+       "randomize",
+       25,
+       1.0,
+       "euler",
+       "simple",
+       1.0
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+     },
+     {
+      "id": 111,
+      "type": "VAEDecode",
+      "pos": [
+       2220,
+       0
+      ],
+      "size": [
+       240,
+       70
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+       {
+        "localized_name": "samples",
+        "name": "samples",
+        "type": "LATENT",
+        "link": 25
+       },
+       {
+        "localized_name": "vae",
+        "name": "vae",
+        "type": "VAE",
+        "link": 26
+       }
+      ],
+      "outputs": [
+       {
+        "localized_name": "IMAGE",
+        "name": "IMAGE",
+        "type": "IMAGE",
+        "links": [
+         29
+        ]
+       }
+      ],
+      "title": "Decode",
+      "properties": {
+       "Node name for S&R": "VAEDecode",
+       "cnr_id": "comfy-core"
+      },
+      "widgets_values": [],
+      "color": "#333",
+      "bgcolor": "#444"
+     }
+    ],
+    "groups": [
+     {
+      "id": 1,
+      "title": "Models + LoRA",
+      "bounding": [
+       -30,
+       -70,
+       1270,
+       470
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+     },
+     {
+      "id": 2,
+      "title": "Photo fitted onto a grey canvas (no crop, no stretch)",
+      "bounding": [
+       -30,
+       560,
+       1270,
+       300
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+     },
+     {
+      "id": 3,
+      "title": "Prompt + render",
+      "bounding": [
+       1290,
+       -70,
+       1200,
+       700
+      ],
+      "color": "#a1309b",
+      "font_size": 24,
+      "flags": {}
+     }
+    ],
+    "links": [
+     {
+      "id": 11,
+      "origin_id": 101,
+      "origin_slot": 0,
+      "target_id": 102,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 12,
+      "origin_id": 112,
+      "origin_slot": 0,
+      "target_id": 102,
+      "target_slot": 2,
+      "type": "FLOAT"
+     },
+     {
+      "id": 13,
+      "origin_id": 102,
+      "origin_slot": 0,
+      "target_id": 103,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 14,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 106,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 15,
+      "origin_id": -10,
+      "origin_slot": 0,
+      "target_id": 107,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 16,
+      "origin_id": 106,
+      "origin_slot": 0,
+      "target_id": 108,
+      "target_slot": 0,
+      "type": "IMAGE"
+     },
+     {
+      "id": 17,
+      "origin_id": 107,
+      "origin_slot": 0,
+      "target_id": 108,
+      "target_slot": 1,
+      "type": "IMAGE"
+     },
+     {
+      "id": 18,
+      "origin_id": 104,
+      "origin_slot": 0,
+      "target_id": 109,
+      "target_slot": 0,
+      "type": "CLIP"
+     },
+     {
+      "id": 19,
+      "origin_id": 105,
+      "origin_slot": 0,
+      "target_id": 109,
+      "target_slot": 5,
+      "type": "VAE"
+     },
+     {
+      "id": 20,
+      "origin_id": 108,
+      "origin_slot": 0,
+      "target_id": 109,
+      "target_slot": 4,
+      "type": "IMAGE"
+     },
+     {
+      "id": 21,
+      "origin_id": 103,
+      "origin_slot": 0,
+      "target_id": 110,
+      "target_slot": 0,
+      "type": "MODEL"
+     },
+     {
+      "id": 22,
+      "origin_id": 109,
+      "origin_slot": 0,
+      "target_id": 110,
+      "target_slot": 6,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 23,
+      "origin_id": 109,
+      "origin_slot": 1,
+      "target_id": 110,
+      "target_slot": 7,
+      "type": "CONDITIONING"
+     },
+     {
+      "id": 24,
+      "origin_id": 109,
+      "origin_slot": 2,
+      "target_id": 110,
+      "target_slot": 8,
+      "type": "LATENT"
+     },
+     {
+      "id": 25,
+      "origin_id": 110,
+      "origin_slot": 0,
+      "target_id": 111,
+      "target_slot": 0,
+      "type": "LATENT"
+     },
+     {
+      "id": 26,
+      "origin_id": 105,
+      "origin_slot": 0,
+      "target_id": 111,
+      "target_slot": 1,
+      "type": "VAE"
+     },
+     {
+      "id": 27,
+      "origin_id": -10,
+      "origin_slot": 1,
+      "target_id": 112,
+      "target_slot": 0,
+      "type": "FLOAT"
+     },
+     {
+      "id": 28,
+      "origin_id": -10,
+      "origin_slot": 2,
+      "target_id": 109,
+      "target_slot": 1,
+      "type": "STRING"
+     },
+     {
+      "id": 29,
+      "origin_id": 111,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "IMAGE"
+     }
+    ],
+    "extra": {},
+    "category": "Character sheets"
+   }
+  ]
+ }
+}
