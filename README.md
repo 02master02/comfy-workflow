@@ -20,7 +20,27 @@ pip install -r requirements.txt
 默认参考图 `input/_expr_src.png`（半身像）；换成自己的角色图即可。
 标准参数、LoRA 强度、已知坑见 [docs/PARAMETERS.md](docs/PARAMETERS.md)。
 
-## 工作流一览（workflows/）
+## 工作流一览（workflows/，共 28 个）
+
+完整说明、每个工作流引用的模型与自定义节点见 [docs/WORKFLOWS.md](docs/WORKFLOWS.md)。
+
+### 生图 / 随机生成 / 文生图（11 个，Krea2 + Qwen 一键模板）
+
+| 文件 | 用途 | 关键依赖 |
+|---|---|---|
+| `@二次元女随机生成(含NSFW）.json` | 二次元女性角色随机生图 | CharLab + OutfitLab + LabRandomHub + SeedVR2 |
+| `@真人版女随机生成(含NSFW）.json` | 真人写实女性随机生图 | krea2-Cc-MJ-影视柔光 LoRA + OutfitLab |
+| `@国风女随机生成V4（换子图id）.json` | 国风女性随机生图 | GuofengOutfitBuilder / GuofengSceneBuilder |
+| `@画风图鉴（StyleLab 分支）.json` | 一张图 → 多画风图鉴 | StyleLab 分支（StyleLabPicker/StyleLabRoute） |
+| `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴 | DuoLabBuilder + StyleLab |
+| `Krea2 白玉AIO 文生图（全模型版）.json` | Krea2 白玉 AIO 文生图 | SageAttention + SeedVR2 |
+| `Krea2-二次元-现代厚涂-v6-LoRA版.json` | 二次元现代厚涂 v6 LoRA 版 | Krea2 + 2 个风格 LoRA |
+| `Krea2-二次元-现代厚涂-清透逆光-5LoRA.json` | 二次元现代厚涂清透逆光 | Krea2 + 5 个风格 LoRA |
+| `Krea2-白垩光标准档.json` | 白垩光标准档 | K2EditorialBuilder |
+| `批量出图（草稿档）.json` | 批量出图草稿档 | CharLab + OutfitLab + LabRandomHub |
+| `Qwen-Image+2.1+一键+表情_动作_多视图+生成.json` | Qwen2.1 官方一键表情/动作/多视图 | GH 节点 + 7 子图 |
+
+### Qwen2.1 / Krea2 表情选择、批量、图鉴（12 个）
 
 | 文件 | 作用 | 关键配置 |
 |---|---|---|
@@ -30,9 +50,22 @@ pip install -r requirements.txt
 | `Qwen2.1-表情图鉴LoRA（ExpressionsSheet）.json` | 作者官方子图版本（中文 6 表情提示） | 同上，LoadImage 默认 `_expr_src.png` |
 | `Qwen2.1-角色表情批量（8连发）.json` | 固定提示词 8 分支一次队列出 8 张 | 8 分支共享 LOADER/参考图，25 步 |
 | `Qwen2.1-角色四宫格批量（4连发）.json` | 一次出 4 张四宫格（16 个表情格） | 同上 |
+| `Qwen2.1 无痕扩图（本地）.json` | 无痕扩图 | GH 灰 128 画布 + `Qwen2.1_扩图_GH_3750` |
 | `Krea2-一键+表情_动作_多视图+生成.json` | Krea2 一键表情/动作/多视图 | Krea2 模型 + 表情 LoRA |
-| `Krea2-表情重绘（局部眼睛）+可选表情LoRA.json` | 局部眼睛重绘 | 可选表情 LoRA |
-| `Krea2-表情重绘（框选眼+嘴）.json` / `...三框精细版.json` | 框选眼+嘴的局部精修 | 三框 mask |
+| `Krea2-表情重绘（局部眼睛）.json` | 局部眼睛重绘 | InpaintCropImproved / StitchImproved |
+| `Krea2-表情重绘（局部眼睛）+可选表情LoRA.json` | 同上 + 可选表情 LoRA | 可挂 `krea2_detailed_emotions_v1` |
+| `Krea2-表情重绘（框选眼+嘴）.json` | 框选眼+嘴局部精修 | mask/bbox |
+| `Krea2-表情重绘（框选眼+嘴 三框精细版）.json` | 三框精细版 | 三框 mask |
+
+### 表情基础节点 / 放大 / 姿势（5 个）
+
+| 文件 | 作用 | 关键节点 / 模型 |
+|---|---|---|
+| `表情编辑-基础（图片）.json` | ExpressionEditor 基础表情编辑器 | ExpressionEditor（不依赖模型） |
+| `表情迁移-从参考图取表情.json` | 从参考图取表情迁移 | ExpressionEditor |
+| `SeedVR2 补放大.json` | 单张/图补放大 | SeedVR2（`seedvr2_ema_3b_fp8_e4m3fn` + `ema_vae_fp16`） |
+| `SeedVR2 目录批量放大.json` | 输出目录批量放大 | `SeedVR2DirBatchUpscaler` |
+| `【Work-Fisher】无限姿势+无限视角（支持双人）.json` | 无限姿势 + 无限视角（支持双人） | Fisher* + TripoSplat + birefnet + dino_v3 |
 
 ## 自定义节点（custom_nodes/ExprLab/）
 
@@ -59,7 +92,8 @@ pip install -r requirements.txt
 ## 其他
 
 - `prompts/`：表情提示词文本（框选、Krea2 图鉴包等）。
-- `docs/`：Krea2/框选/角色表情图鉴说明、`PARAMETERS.md` 参数速查、试点报告等。
+- `docs/WORKFLOWS.md`：28 个工作流逐项说明（模型/节点依赖）；`docs/PARAMETERS.md`：参数速查。
+- `docs/`：Krea2/框选/角色表情图鉴说明、试点报告等。
 - `.gitignore`：排除 `*.safetensors`、图片、日志、`out/`、`downloads/`、`.workbuddy/` 等（ExprLab 缩略图为例外保留）。
 
 ## 实测结论（摘要）
