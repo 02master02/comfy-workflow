@@ -31,8 +31,8 @@ pip install -r requirements.txt
 | `@二次元女随机生成(含NSFW）.json` | 二次元女性角色随机生图 | CharLab + OutfitLab + LabRandomHub + SeedVR2 |
 | `@真人版女随机生成(含NSFW）.json` | 真人写实女性随机生图 | krea2-Cc-MJ-影视柔光 LoRA + OutfitLab |
 | `@国风女随机生成V4（换子图id）.json` | 国风女性随机生图 | GuofengOutfitBuilder / GuofengSceneBuilder |
-| `@画风图鉴（StyleLab 分支）.json` | 一张图 → 多画风图鉴（动漫系 14 种，含**国风**分支索引 1：Krea2_DreamWeaveHanfu 1.0 + 国风写手） | StyleLab 分支（StyleLabPicker/StyleLabRoute）；真人分支前串东亚面孔 LoRA |
-| `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴（动漫系 14 种，含**国风**分支索引 1；双人写手 `krea2-duo-国风.txt`） | DuoLabBuilder + StyleLab（真人分支前串东亚面孔 LoRA） |
+| `@画风图鉴（StyleLab 分支）.json` | 一张图 → 多画风图鉴（动漫系 15 种，含**国风**分支索引 1：Krea2_DreamWeaveHanfu 1.0 + 国风写手；**日漫手绘**分支索引 23：krea2-detailed-monochrome-manga 1.0，传统日本手绘钢笔排线 + 网点半调） | StyleLab 分支（StyleLabPicker/StyleLabRoute）；真人分支前串东亚面孔 LoRA |
+| `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴（动漫系 15 种，含**国风**分支索引 1；双人写手 `krea2-duo-国风.txt`；**日漫手绘**分支索引 23：krea2-detailed-monochrome-manga 1.0） | DuoLabBuilder + StyleLab（真人分支前串东亚面孔 LoRA） |
 | `@真人图鉴（StyleLab 真人分支）.json` | 单人**真人画风图鉴**（真人系 9 种画风：真人·影视柔光 / 时尚杂志 / 复古胶片 / 暗黑电影 / 奇幻写实 / 写实油画 / **真人·国风**（写实汉服古风写真）/ **真人·旧版偶像感**（复刻旧版日系半写实 galgame 偶像手感）/ **真人·仙侠**（架空仙侠幻想服装：半透流光薄纱、金线刺绣、飘浮纱带、银饰珠链，云海仙宫），随机或轮换全部；人物固定东亚中日韩面孔） | `RealStylePicker` + StyleLab 分支 14–22（14 影视柔光 0.6；15–19 各挂 1 只真人写实 LoRA；20 国风=写手直通 `StyleLabBypass`；21 旧版偶像感=影视柔光 0.6；22 仙侠=奇幻写实 0.6）+ 共用**东亚面孔 LoRA** `hina_Krea2Turbo_asianMix_v6.0-R4` 1.0（节点 9341 串在分支 14–22 之前） |
 | `@真人双人图鉴（StyleLab 双人分支）.json` | 双人真人画风图鉴（同上 9 种真人画风；人物固定东亚中日韩面孔） | DuoLabBuilder + `RealStylePicker` + StyleLab 分支 14–22 + 共用东亚面孔 LoRA（节点 9341） |
 | `Krea2 白玉AIO 文生图（全模型版）.json` | Krea2 白玉 AIO 文生图 | SageAttention + SeedVR2 |
