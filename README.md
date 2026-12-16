@@ -31,10 +31,10 @@ pip install -r requirements.txt
 | `@二次元女随机生成(含NSFW）.json` | 二次元女性角色随机生图 | CharLab + OutfitLab + LabRandomHub + SeedVR2 |
 | `@真人版女随机生成(含NSFW）.json` | 真人写实女性随机生图 | krea2-Cc-MJ-影视柔光 LoRA + OutfitLab |
 | `@国风女随机生成V4（换子图id）.json` | 国风女性随机生图 | GuofengOutfitBuilder / GuofengSceneBuilder |
-| `@画风图鉴（StyleLab 分支）.json` | 一张图 → 多画风图鉴 | StyleLab 分支（StyleLabPicker/StyleLabRoute） |
-| `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴 | DuoLabBuilder + StyleLab |
-| `@真人图鉴（StyleLab 真人分支）.json` | 单人**真人画风图鉴**（真人系 6 种画风：真人·影视柔光 / 时尚杂志 / 复古胶片 / 暗黑电影 / 奇幻写实 / 写实油画，随机或轮换全部） | `RealStylePicker` + StyleLab 分支 14–19（各挂 1 只真人写实 LoRA） |
-| `@真人双人图鉴（StyleLab 双人分支）.json` | 双人真人画风图鉴（同上 6 种真人画风） | DuoLabBuilder + `RealStylePicker` + StyleLab 分支 14–19 |
+| `@画风图鉴（StyleLab 分支）.json` | 一张图 → 多画风图鉴 | StyleLab 分支（StyleLabPicker/StyleLabRoute）；真人分支前串东亚面孔 LoRA |
+| `@双人动作图鉴（StyleLab 双人分支）.json` | 双人动作图鉴 | DuoLabBuilder + StyleLab（真人分支前串东亚面孔 LoRA） |
+| `@真人图鉴（StyleLab 真人分支）.json` | 单人**真人画风图鉴**（真人系 6 种画风：真人·影视柔光 / 时尚杂志 / 复古胶片 / 暗黑电影 / 奇幻写实 / 写实油画，随机或轮换全部；人物固定东亚中日韩面孔） | `RealStylePicker` + StyleLab 分支 14–19（各挂 1 只真人写实 LoRA）+ 共用**东亚面孔 LoRA** `hina_Krea2Turbo_asianMix_v6.0-R4` 1.0（节点 9341 串在分支 14–19 之前） |
+| `@真人双人图鉴（StyleLab 双人分支）.json` | 双人真人画风图鉴（同上 6 种真人画风；人物固定东亚中日韩面孔） | DuoLabBuilder + `RealStylePicker` + StyleLab 分支 14–19 + 共用东亚面孔 LoRA（节点 9341） |
 | `Krea2 白玉AIO 文生图（全模型版）.json` | Krea2 白玉 AIO 文生图 | SageAttention + SeedVR2 |
 | `Krea2-二次元-现代厚涂-v6-LoRA版.json` | 二次元现代厚涂 v6 LoRA 版 | Krea2 + 2 个风格 LoRA |
 | `Krea2-二次元-现代厚涂-清透逆光-5LoRA.json` | 二次元现代厚涂清透逆光 | Krea2 + 5 个风格 LoRA |
